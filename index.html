@@ -1,97 +1,137 @@
 <!DOCTYPE html>
-<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TSS STUDY</title>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>tss study</title>
 <style>
-body{font-family:Arial;margin:0;background:#111;color:#fff}
-input,button,textarea{width:100%;padding:14px;margin:6px 0;border-radius:10px;border:0;box-sizing:border-box}
-button{background:#00a884;color:#fff;font-weight:bold}
-.page{display:none;padding:15px;padding-bottom:80px}.active{display:block}
-.card{background:#222;padding:14px;border-radius:12px;margin:8px 0}
-#tabs{position:fixed;bottom:0;left:0;right:0;display:none;background:#222}
-#tabs button{flex:1;border-radius:0;background:#222}
-.msg{background:#005c4b;padding:10px;border-radius:10px;margin:6px 0 6px auto;max-width:80%}
-.msg2{background:#333;padding:10px;border-radius:10px;margin:6px auto 6px 0;max-width:80%}
+body{margin:0;background:#f0f2f5;font-family:Arial;color:#000;padding-top:110px}
+input,textarea,select{width:92%;padding:13px;border-radius:10px;border:1px solid #ddd;margin:5px;box-sizing:border-box}
+button{padding:12px;border-radius:10px;border:0;background:#e4e6eb;font-weight:bold;margin:5px}
+.blue{background:#1877f2;color:#fff;width:92%}.green{background:#42b72a;color:#fff;width:92%}
+.header{position:fixed;top:0;left:0;right:0;background:#fff;z-index:10;box-shadow:0 1px 5px #ccc;display:none}
+.headerTop{display:flex;justify-content:space-between;align-items:center;padding:8px 12px}
+.logo{color:#1877f2;font-size:28px;font-weight:bold}.circle{width:40px;height:40px;border-radius:50%;padding:0}
+.icons{display:flex}.icons button{flex:1;background:#fff;font-size:22px;border-radius:0;margin:0;padding:10px 0}
+.card{background:#fff;padding:12px;margin:10px 0;text-align:left}
+.avatar{width:45px;height:45px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:8px;background:#ddd}
+.mind{display:flex;align-items:center}.mind input{flex:1;border-radius:25px;background:#f0f2f5}
+.stories{display:flex;overflow-x:auto;gap:8px;padding:10px;background:#fff}
+.story{min-width:105px;height:180px;border-radius:12px;background:#1877f2;position:relative;overflow:hidden;color:#fff}
+.story img{width:100%;height:100%;object-fit:cover}.story b{position:absolute;bottom:8px;left:8px;text-shadow:1px 1px 3px #000}
+.actions{display:flex;border-top:1px solid #ddd}.actions button{flex:1;background:#fff;color:#65676b}
+.comment{background:#f0f2f5;padding:8px;border-radius:12px;margin:5px 0}
+.person{background:#fff;padding:12px;margin:8px 0}.page{display:none}.active{display:block}
+#privateChat{background:#ece5dd;padding:12px;min-height:400px}
+.bubbleMe{background:#dcf8c6;padding:10px;border-radius:12px;margin:8px 0 8px 70px}
+.bubbleThem{background:#fff;padding:10px;border-radius:12px;margin:8px 70px 8px 0}
+.sendRow{display:flex}.sendRow input{flex:1;border-radius:25px}
+.sendBtn{width:50px;height:50px;border-radius:50%;background:#00a884;color:#fff}
+.login{text-align:center;padding:25px;margin-top:-90px}.login h1{color:#1877f2;font-size:42px}
+.bigAvatar{width:130px;height:130px;border-radius:50%;object-fit:cover;background:#ddd}.postImg{width:100%;border-radius:10px}
 </style></head><body>
 
-<div id="auth" class="page active">
-<h1>TSS STUDY</h1><p>Chat + Study</p>
-<input id="name" placeholder="Your name (sign up only)">
-<input id="email" placeholder="Email">
-<input id="pass" type="password" placeholder="Password">
-<button onclick="signup()">Sign Up</button>
-<button onclick="login()">Login</button><p id="err"></p>
-</div>
+<div id="header" class="header">
+<div class="headerTop"><span class="logo">tss study</span><span>
+<button class="circle" onclick="showPage('feedBox')">🔍</button>
+<button class="circle" onclick="showPage('profile')">☰</button></span></div>
+<div class="icons">
+<button onclick="showPage('feedBox')">🏠</button><button onclick="showPage('friends')">👥</button>
+<button onclick="showPage('inbox')">💬</button><button onclick="showPage('notif')">🔔</button>
+<button onclick="showPage('profile')">👤</button></div></div>
 
-<div id="chats" class="page"><h2>Chats</h2><div id="users"></div></div>
+<div id="auth" class="login"><h1>tss study</h1>
+<p>Welcome student start studying and sharing, we are ready to help unlocking minds</p>
+<input id="name" placeholder="Full name (new account only)">
+<input id="email" placeholder="Email"><input id="pass" type="password" placeholder="Password">
+<button class="blue" onclick="login()">Log in and start studying</button>
+<button class="green" onclick="signup()">Create new account</button><p id="err"></p></div>
 
-<div id="chatroom" class="page">
-<button onclick="show('chats')">← Back</button><h3 id="chatTitle"></h3>
-<div id="msgs"></div>
-<input id="msgInput" placeholder="Type message">
-<button onclick="sendMsg()">Send</button>
-</div>
+<div id="feedBox" class="page">
+<div class="card">
+<input id="search" placeholder="🔍 Search subject, notes, student..." oninput="drawFeed()">
+<div><button onclick="setFilter('')">All</button><button onclick="setFilter('Maths')">Maths</button>
+<button onclick="setFilter('Life Sciences')">Life Sciences</button><button onclick="setFilter('English')">English</button>
+<button onclick="setFilter('Physical Sciences')">Physical Sciences</button></div>
+<div class="mind"><img id="miniPhoto" class="avatar"><input id="note" placeholder="What's on your mind?"></div>
+<input id="subject" placeholder="Subject e.g. Life Sciences">
+<label>🖼️ Photo <input type="file" accept="image/*" onchange="attachPhoto(event)"></label>
+<img id="preview" class="postImg"><button class="blue" onclick="postNote()">Post</button></div>
+<div class="stories">
+<div class="story"><img id="storyPhoto"><b>Create story +</b></div>
+<div class="story"><img src="https://i.pravatar.cc/200?img=47"><b>Ayanda K.</b></div>
+<div class="story"><img src="https://i.pravatar.cc/200?img=12"><b>Sipho M.</b></div></div>
+<div id="feed"></div></div>
 
-<div id="study" class="page"><h2>Study</h2>
-<h3>My Notes</h3>
-<input id="noteTitle" placeholder="Subject e.g. Maths">
-<textarea id="noteText" placeholder="Write note"></textarea>
-<button onclick="saveNote()">Save Note</button><div id="notes"></div>
-<h3>My Timetable</h3>
-<input id="ttDay" placeholder="Day e.g. Monday">
-<input id="ttWhat" placeholder="8am Maths">
-<button onclick="saveTT()">Save Timetable</button><div id="tts"></div>
-</div>
+<div id="friends" class="page"><div class="card"><h3>Students / Friends</h3><div id="people"></div></div></div>
+<div id="inbox" class="page"><div class="card"><h3>Chats</h3><div id="chatList"></div></div></div>
+<div id="privateChat" class="page"><button onclick="showPage('inbox')">← Back</button><h3 id="chatName"></h3>
+<div id="messages"></div><div class="sendRow"><input id="msg" placeholder="Message">
+<button class="sendBtn" onclick="sendChat()">➤</button></div></div>
+<div id="notif" class="page"><div class="card"><h3>Notifications</h3><p>❤️ Welcome to tss study</p><p>📚 Post your first study note</p></div></div>
 
-<div id="profile" class="page"><h2>Profile</h2><p id="me"></p>
-<button onclick="logout()">Logout</button></div>
-
-<div id="tabs">
-<button onclick="show('chats')">💬 Chats</button>
-<button onclick="show('study')">📚 Study</button>
-<button onclick="show('profile')">👤 Profile</button>
-</div>
+<div id="profile" class="page"><div class="card" style="text-align:center">
+<img id="myPhoto" class="bigAvatar"><h2 id="profileName"></h2><p id="profileInfo"></p>
+<label>Change photo <input type="file" accept="image/*" onchange="uploadPhoto(event)"></label>
+<input id="editName" placeholder="Edit your name"><input id="grade" placeholder="Grade e.g. Grade 12">
+<input id="school" placeholder="School name"><button class="blue" onclick="saveProfile()">Save Profile</button>
+<h3>🎨 Theme</h3><button onclick="setTheme('#f0f2f5')">Light</button><button onclick="setTheme('#18191a')">Dark</button>
+<button onclick="setTheme('#e3f2fd')">Blue</button><button onclick="setTheme('#fce4ec')">Pink</button>
+<h3>📚 My Timetable</h3><input id="tt" placeholder="Monday 8am Maths"><button class="blue" onclick="saveTT()">Save</button><div id="tts"></div>
+<button onclick="logout()">Logout</button></div></div>
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import{getFirestore,doc,setDoc,collection,addDoc,onSnapshot,query,orderBy,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-const firebaseConfig={apiKey:"AIzaSyB-miFzkg237dcgLk1ZBntCI0SjfHJ9pDo",authDomain:"tss-study.firebaseapp.com",projectId:"tss-study",storageBucket:"tss-study.firebasestorage.app",messagingSenderId:"529233153989",appId:"1:529233153989:web:024e1746241ca4549585ac",measurementId:"G-VH0LT1KTLT"};
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-let me=null,chatId=null,unsub=null;
-const $=id=>document.getElementById(id);
-window.show=id=>{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active')};
-
-window.signup=async()=>{try{let r=await createUserWithEmailAndPassword(auth,$('email').value,$('pass').value);
-await setDoc(doc(db,'users',r.user.uid),{name:$('name').value||$('email').value,email:$('email').value});}
-catch(e){$('err').innerText=e.message}};
-window.login=async()=>{try{await signInWithEmailAndPassword(auth,$('email').value,$('pass').value)}catch(e){$('err').innerText=e.message}};
+import{getFirestore,doc,setDoc,getDoc,updateDoc,collection,addDoc,onSnapshot,query,orderBy,serverTimestamp,increment,arrayUnion}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const cfg={apiKey:"AIzaSyB-miFzkg237dcgLk1ZBntCI0SjfHJ9pDo",authDomain:"tss-study.firebaseapp.com",projectId:"tss-study",storageBucket:"tss-study.firebasestorage.app",messagingSenderId:"529233153989",appId:"1:529233153989:web:024e1746241ca4549585ac"};
+const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
+let me=null,myData={},posts=[],filter='',attached='',chatId=null,unsub=null;
+const el=id=>document.getElementById(id);
+window.showPage=id=>{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));el(id).classList.add('active');scrollTo(0,0)};
+window.signup=async()=>{try{let r=await createUserWithEmailAndPassword(auth,el('email').value,el('pass').value);
+await setDoc(doc(db,'users',r.user.uid),{name:el('name').value||'Student',email:el('email').value,photo:'',grade:'',school:''});}catch(e){el('err').innerText=e.message}};
+window.login=async()=>{try{await signInWithEmailAndPassword(auth,el('email').value,el('pass').value)}catch(e){el('err').innerText=e.message}};
 window.logout=()=>signOut(auth);
-
-onAuthStateChanged(auth,u=>{me=u;
-if(!u){$('tabs').style.display='none';show('auth');return}
-$('tabs').style.display='flex';$('me').innerText=u.email;show('chats');loadUsers();loadStudy();});
-
-function loadUsers(){onSnapshot(collection(db,'users'),s=>{$('users').innerHTML='';
-s.forEach(d=>{if(d.id===me.uid)return;let div=document.createElement('div');div.className='card';
-div.innerText='👤 '+d.data().name;div.onclick=()=>openChat(d.id,d.data().name);$('users').appendChild(div)});
-if(!$('users').innerHTML)$('users').innerHTML='<p>No other students yet. Tell a friend to sign up.</p>';})}
-
-function openChat(uid,name){chatId=[me.uid,uid].sort().join('_');$('chatTitle').innerText=name;show('chatroom');
-if(unsub)unsub();unsub=onSnapshot(query(collection(db,'chats',chatId,'messages'),orderBy('time')),s=>{
-$('msgs').innerHTML='';s.forEach(d=>{let m=d.data(),div=document.createElement('div');
-div.className=m.from===me.uid?'msg':'msg2';div.innerText=m.text;$('msgs').appendChild(div)});});}
-
-window.sendMsg=async()=>{if(!$('msgInput').value)return;
-await addDoc(collection(db,'chats',chatId,'messages'),{text:$('msgInput').value,from:me.uid,time:serverTimestamp()});
-$('msgInput').value=''};
-
-window.saveNote=()=>addDoc(collection(db,'users',me.uid,'notes'),{title:$('noteTitle').value,text:$('noteText').value,time:serverTimestamp()});
-window.saveTT=()=>addDoc(collection(db,'users',me.uid,'timetable'),{day:$('ttDay').value,what:$('ttWhat').value,time:serverTimestamp()});
-
-function loadStudy(){
-onSnapshot(collection(db,'users',me.uid,'notes'),s=>{$('notes').innerHTML='';
-s.forEach(d=>$('notes').innerHTML+=`<div class="card"><b>${d.data().title}</b><br>${d.data().text}</div>`)});
-onSnapshot(collection(db,'users',me.uid,'timetable'),s=>{$('tts').innerHTML='';
-s.forEach(d=>$('tts').innerHTML+=`<div class="card"><b>${d.data().day}</b> - ${d.data().what}</div>`)});}
+onAuthStateChanged(auth,async u=>{me=u;if(!u){el('header').style.display='none';el('auth').style.display='block';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));return}
+el('auth').style.display='none';el('header').style.display='block';
+let s=await getDoc(doc(db,'users',u.uid));myData=s.exists()?s.data():{name:u.email};
+el('profileName').innerText=myData.name;el('editName').value=myData.name||'';el('grade').value=myData.grade||'';el('school').value=myData.school||'';
+el('profileInfo').innerText=(myData.grade||'')+' '+(myData.school||'');
+if(myData.photo){el('myPhoto').src=myData.photo;el('miniPhoto').src=myData.photo;el('storyPhoto').src=myData.photo}
+el('note').placeholder="What's on your mind, "+(myData.name||'Student').split(' ')[0]+"?";
+showPage('feedBox');loadPosts();loadPeople();loadTT();});
+function loadPosts(){onSnapshot(query(collection(db,'posts'),orderBy('time','desc')),s=>{posts=[];s.forEach(d=>posts.push({id:d.id,...d.data()}));drawFeed()})}
+window.setFilter=f=>{filter=f;drawFeed()};
+window.drawFeed=()=>{let q=(el('search').value||'').toLowerCase();el('feed').innerHTML='';
+posts.forEach(p=>{let t=((p.author||'')+' '+(p.subject||'')+' '+(p.note||'')).toLowerCase();
+if(filter&&p.subject!=filter)return;if(q&&!t.includes(q))return;
+let c=(p.comments||[]).map(x=>`<div class="comment">${x}</div>`).join('');
+let d=document.createElement('div');d.className='card';
+d.innerHTML=`<img class="avatar" src="${p.photo||''}"><b>${p.author||''}</b><br><small>🌍 Public</small><h3>${p.subject||''}</h3><p>${p.note||''}</p>${p.img?`<img class="postImg" src="${p.img}">`:''}
+<p>❤️ ${p.likes||0} • ${(p.comments||[]).length} comments • ${p.shares||0} shares</p>
+<div class="actions"><button>👍 Like</button><button>💬 Comment</button><button>↗ Share</button></div>${c}
+<input placeholder="Write a comment..."><button>Comment</button>`;
+let b=d.querySelectorAll('.actions button'),inp=d.querySelector('input');
+b[0].onclick=()=>updateDoc(doc(db,'posts',p.id),{likes:increment(1)});
+b[1].onclick=()=>inp.focus();b[2].onclick=()=>updateDoc(doc(db,'posts',p.id),{shares:increment(1)});
+d.querySelectorAll('button')[3].onclick=()=>{if(inp.value)updateDoc(doc(db,'posts',p.id),{comments:arrayUnion(myData.name+': '+inp.value)})};
+el('feed').appendChild(d)});
+if(!el('feed').innerHTML)el('feed').innerHTML='<div class="card">No notes yet. Be first to post!</div>'};
+function resize(file,cb){let img=new Image(),r=new FileReader();r.onload=()=>{img.onload=()=>{let c=document.createElement('canvas'),s=Math.min(1,600/img.width);c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.7))};img.src=r.result};r.readAsDataURL(file)}
+window.attachPhoto=e=>resize(e.target.files[0],u=>{attached=u;el('preview').src=u});
+window.postNote=async()=>{if(!el('note').value&&!attached)return alert('Write something first');
+await addDoc(collection(db,'posts'),{author:myData.name,photo:myData.photo||'',subject:el('subject').value||'General',note:el('note').value,img:attached,likes:0,shares:0,comments:[],time:serverTimestamp()});
+el('note').value='';el('subject').value='';attached='';el('preview').src='';filter='';el('search').value='';};
+function loadPeople(){onSnapshot(collection(db,'users'),s=>{el('people').innerHTML='';el('chatList').innerHTML='';
+s.forEach(d=>{if(d.id==me.uid)return;let u=d.data();
+let a=document.createElement('div');a.className='person';a.innerHTML=`<img class="avatar" src="${u.photo||''}"><b>${u.name}</b><br>${u.grade||''} ${u.school||''}<br>`;
+let btn=document.createElement('button');btn.className='blue';btn.style.width='45%';btn.innerText='Message';btn.onclick=()=>openChat(d.id,u.name);a.appendChild(btn);el('people').appendChild(a);
+let c=document.createElement('div');c.className='person';c.innerHTML=`<img class="avatar" src="${u.photo||''}"><b>${u.name}</b><br>Tap to chat`;c.onclick=()=>openChat(d.id,u.name);el('chatList').appendChild(c)});
+if(!el('people').innerHTML)el('people').innerHTML='No other students yet.';})}
+function openChat(uid,name){chatId=[me.uid,uid].sort().join('_');el('chatName').innerText=name;showPage('privateChat');
+if(unsub)unsub();unsub=onSnapshot(query(collection(db,'chats',chatId,'messages'),orderBy('time')),s=>{el('messages').innerHTML='';
+s.forEach(d=>{let m=d.data(),div=document.createElement('div');div.className=m.from==me.uid?'bubbleMe':'bubbleThem';div.innerText=m.text;el('messages').appendChild(div)})})}
+window.sendChat=async()=>{if(!el('msg').value)return;await addDoc(collection(db,'chats',chatId,'messages'),{text:el('msg').value,from:me.uid,time:serverTimestamp()});el('msg').value=''};
+window.uploadPhoto=e=>resize(e.target.files[0],async u=>{myData.photo=u;el('myPhoto').src=u;el('miniPhoto').src=u;el('storyPhoto').src=u;await updateDoc(doc(db,'users',me.uid),{photo:u})});
+window.saveProfile=async()=>{myData.name=el('editName').value;await updateDoc(doc(db,'users',me.uid),{name:el('editName').value,grade:el('grade').value,school:el('school').value});el('profileName').innerText=myData.name;alert('Profile saved!')};
+window.setTheme=c=>document.body.style.background=c;
+window.saveTT=()=>addDoc(collection(db,'users',me.uid,'timetable'),{text:el('tt').value,time:serverTimestamp()});
+function loadTT(){onSnapshot(collection(db,'users',me.uid,'timetable'),s=>{el('tts').innerHTML='';s.forEach(d=>el('tts').innerHTML+=`<div class="comment">${d.data().text}</div>`)})}
 </script></body></html>
