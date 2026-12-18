@@ -353,4 +353,25 @@ setInterval(()=>{if(!user)return;
  let cp=$("changePass");if(cp&&!$("trashBtn")){let t=document.createElement("button");t.id="trashBtn";t.className="mini grey";
   t.textContent="🗑 Trash / Restore";t.onclick=showTrash;cp.after(t);
   let d=document.createElement("button");d.className="mini";d.style.cssText="background:#c0392b;color:#fff";
-  d.textContent="Delete my account";d.onclick=deleteAccount;t.after(d)}},800);</script></body></html>
+  d.textContent="Delete my account";d.onclick=deleteAccount;t.after(d)}},800)/* CLICK MENU */
+window.postMenu=id=>{const p=posts.find(x=>x.id==id);if(!p)return alert("Demo post");
+ document.getElementById("postSheet")?.remove();
+ let d=document.createElement("div");d.id="postSheet";
+ d.style.cssText="position:fixed;inset:0;background:#0008;z-index:9999;display:flex;align-items:flex-end";
+ d.innerHTML=`<div style="background:#fff;width:100%;border-radius:20px 20px 0 0;padding:16px">
+ ${canManage(p)?`<button class=blue id=pmEdit>✏️ Edit post</button>
+ <button class=blue id=pmDel style="background:#c0392b">🗑 Delete post</button>`:""}
+ <button class=blue id=pmRep style="background:#f39c12">🚩 Report post</button>
+ <button class=blue id=pmCancel style="background:#888">Cancel</button></div>`;
+ document.body.append(d);
+ const close=()=>d.remove();d.onclick=e=>{if(e.target==d)close()};
+ d.querySelector("#pmCancel").onclick=close;
+ let e=d.querySelector("#pmEdit");if(e)e.onclick=async()=>{close();let t=prompt("Edit post:",p.text||"");
+  if(t&&t.trim()){await updateDoc(doc(db,"posts",id),{text:t.trim(),edited:true});alert("Edited ✅")}};
+ let del=d.querySelector("#pmDel");if(del)del.onclick=async()=>{close();if(!confirm("Delete this post?"))return;
+  let data={...p};delete data.id;
+  await addDoc(collection(db,"trash"),{...data,origId:id,deletedBy:user.uid,deletedAt:serverTimestamp()});
+  await deleteDoc(doc(db,"posts",id));
+  if(confirm("Deleted 🗑 Undo?")){await setDoc(doc(db,"posts",id),data);alert("Restored ✅")}};
+ d.querySelector("#pmRep").onclick=async()=>{close();let r=prompt("Why report?");
+  if(r&&r.trim()){await addDoc(collection(db,"reports"),{postId:id,postText:p.text||"",authorId:p.authorId||"",reportedBy:user.uid,reason:r.trim(),createdAt:serverTimestamp()});alert("Reported ✅")}}};;</script></body></html>
