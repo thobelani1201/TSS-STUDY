@@ -317,4 +317,40 @@ $("saveSettings").onclick=async()=>{profile={...profile,name:$("sName").value.tr
  await setDoc(doc(db,"users",user.uid),profile,{merge:true});await updateProfile(user,{displayName:profile.name});
  $("setMsg").textContent="Saved ✅"};
 $("changePass").onclick=async()=>{await sendPasswordResetEmail(auth,user.email);$("setMsg").textContent="Reset email sent."};
-</script></body></html>
+</script></body></html>/* MANAGE */
+const ADMIN="thobelanisakhile01@gmail.com";
+window.isAdmin=()=>user&&user.email==ADMIN;
+const canManage=p=>p&&(p.authorId==user.uid||isAdmin());
+window.postMenu=async(id)=>{const p=posts.find(x=>x.id==id);if(!p)return alert("Demo post");
+ let c=prompt((canManage(p)?"1 Edit post\n2 Delete post\n":"")+"3 Report post\n\nType number:");if(!c)return;
+ if(c=="1"&&canManage(p)){let t=prompt("Edit post:",p.text||"");if(t&&t.trim()){await updateDoc(doc(db,"posts",id),{text:t.trim(),edited:true});alert("Edited ✅")}}
+ else if(c=="2"&&canManage(p)){if(!confirm("Delete this post?"))return;let d={...p};delete d.id;
+  await addDoc(collection(db,"trash"),{...d,origId:id,deletedBy:user.uid,deletedAt:serverTimestamp()});
+  await deleteDoc(doc(db,"posts",id));
+  if(confirm("Deleted 🗑 Undo?")){await setDoc(doc(db,"posts",id),d);alert("Restored ✅")}}
+ else if(c=="3"){let r=prompt("Why report?");if(r&&r.trim()){await addDoc(collection(db,"reports"),{postId:id,postText:p.text||"",authorId:p.authorId||"",reportedBy:user.uid,reason:r.trim(),createdAt:serverTimestamp()});alert("Reported ✅")}}
+ else alert("Not allowed")};
+window.delComment=async(id,ci)=>{const p=posts.find(x=>x.id==id);if(!p||!confirm("Delete comment?"))return;
+ let cs=[...(p.comments||[])];cs.splice(ci,1);await updateDoc(doc(db,"posts",id),{comments:cs})};
+window.showTrash=()=>{let done=false;onSnapshot(collection(db,"trash"),async s=>{if(done)return;done=true;
+ let items=s.docs.map(d=>({tid:d.id,...d.data()})).filter(x=>isAdmin()||x.authorId==user.uid);
+ if(!items.length)return alert("Trash empty");
+ let c=prompt("TRASH restore number:\n"+items.map((x,i)=>(i+1)+". "+(x.text||"").slice(0,40)).join("\n"));
+ let x=items[Number(c)-1];if(!x)return;let d={...x};delete d.tid;delete d.origId;delete d.deletedBy;delete d.deletedAt;
+ await setDoc(doc(db,"posts",x.origId),d);await deleteDoc(doc(db,"trash",x.tid));alert("Restored ✅")})};
+window.deleteAccount=async()=>{if(!confirm("DELETE account forever?"))return;let pw=prompt("Type password:");if(!pw)return;
+ try{const m=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
+ await m.reauthenticateWithCredential(user,m.EmailAuthProvider.credential(user.email,pw));
+ await deleteDoc(doc(db,"users",user.uid));await m.deleteUser(user)}catch(e){alert(e.code)}};
+setInterval(()=>{if(!user)return;
+ let q=$("search").value.toLowerCase(),all=[...(demoOn?DEMO:[]),...posts].filter(p=>(filter=="All"||p.subject==filter)&&JSON.stringify(p).toLowerCase().includes(q));
+ document.querySelectorAll("#feed .card").forEach((card,i)=>{let p=all[i];if(!p||card.dataset.m==p.id)return;card.dataset.m=p.id;
+  let b=document.createElement("button");b.className="mini";b.textContent="⋯";b.style.cssText="float:right";
+  b.onclick=()=>postMenu(p.id);card.prepend(b);
+  card.querySelectorAll(".comment").forEach((el,ci)=>{let c=(p.comments||[])[ci];
+   if(c&&!p.demo&&(c.uid==user.uid||isAdmin())){let d=document.createElement("button");d.className="mini";d.textContent="🗑";
+   d.onclick=()=>delComment(p.id,ci);el.prepend(d)}})});
+ let cp=$("changePass");if(cp&&!$("trashBtn")){let t=document.createElement("button");t.id="trashBtn";t.className="mini grey";
+  t.textContent="🗑 Trash / Restore";t.onclick=showTrash;cp.after(t);
+  let d=document.createElement("button");d.className="mini";d.style.cssText="background:#c0392b;color:#fff";
+  d.textContent="Delete my account";d.onclick=deleteAccount;t.after(d)}},800);
