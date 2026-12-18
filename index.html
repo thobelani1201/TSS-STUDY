@@ -317,7 +317,7 @@ $("saveSettings").onclick=async()=>{profile={...profile,name:$("sName").value.tr
  await setDoc(doc(db,"users",user.uid),profile,{merge:true});await updateProfile(user,{displayName:profile.name});
  $("setMsg").textContent="Saved ✅"};
 $("changePass").onclick=async()=>{await sendPasswordResetEmail(auth,user.email);$("setMsg").textContent="Reset email sent."};
-</script></body></html>/* MANAGE */
+/* MANAGE */
 const ADMIN="thobelanisakhile01@gmail.com";
 window.isAdmin=()=>user&&user.email==ADMIN;
 const canManage=p=>p&&(p.authorId==user.uid||isAdmin());
@@ -353,4 +353,4 @@ setInterval(()=>{if(!user)return;
  let cp=$("changePass");if(cp&&!$("trashBtn")){let t=document.createElement("button");t.id="trashBtn";t.className="mini grey";
   t.textContent="🗑 Trash / Restore";t.onclick=showTrash;cp.after(t);
   let d=document.createElement("button");d.className="mini";d.style.cssText="background:#c0392b;color:#fff";
-  d.textContent="Delete my account";d.onclick=deleteAccount;t.after(d)}},800);
+  d.textContent="Delete my account";d.onclick=deleteAccount;t.after(d)}},800);</script></body></html>
