@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TSS STUDY</title>
+<style>
+body{font-family:Arial;margin:0;background:#111;color:#fff}
+input,button,textarea{width:100%;padding:14px;margin:6px 0;border-radius:10px;border:0;box-sizing:border-box}
+button{background:#00a884;color:#fff;font-weight:bold}
+.page{display:none;padding:15px;padding-bottom:80px}.active{display:block}
+.card{background:#222;padding:14px;border-radius:12px;margin:8px 0}
+#tabs{position:fixed;bottom:0;left:0;right:0;display:none;background:#222}
+#tabs button{flex:1;border-radius:0;background:#222}
+.msg{background:#005c4b;padding:10px;border-radius:10px;margin:6px 0 6px auto;max-width:80%}
+.msg2{background:#333;padding:10px;border-radius:10px;margin:6px auto 6px 0;max-width:80%}
+</style></head><body>
+
+<div id="auth" class="page active">
+<h1>TSS STUDY</h1><p>Chat + Study</p>
+<input id="name" placeholder="Your name (sign up only)">
+<input id="email" placeholder="Email">
+<input id="pass" type="password" placeholder="Password">
+<button onclick="signup()">Sign Up</button>
+<button onclick="login()">Login</button><p id="err"></p>
+</div>
+
+<div id="chats" class="page"><h2>Chats</h2><div id="users"></div></div>
+
+<div id="chatroom" class="page">
+<button onclick="show('chats')">← Back</button><h3 id="chatTitle"></h3>
+<div id="msgs"></div>
+<input id="msgInput" placeholder="Type message">
+<button onclick="sendMsg()">Send</button>
+</div>
+
+<div id="study" class="page"><h2>Study</h2>
+<h3>My Notes</h3>
+<input id="noteTitle" placeholder="Subject e.g. Maths">
+<textarea id="noteText" placeholder="Write note"></textarea>
+<button onclick="saveNote()">Save Note</button><div id="notes"></div>
+<h3>My Timetable</h3>
+<input id="ttDay" placeholder="Day e.g. Monday">
+<input id="ttWhat" placeholder="8am Maths">
+<button onclick="saveTT()">Save Timetable</button><div id="tts"></div>
+</div>
+
+<div id="profile" class="page"><h2>Profile</h2><p id="me"></p>
+<button onclick="logout()">Logout</button></div>
+
+<div id="tabs">
+<button onclick="show('chats')">💬 Chats</button>
+<button onclick="show('study')">📚 Study</button>
+<button onclick="show('profile')">👤 Profile</button>
+</div>
+
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,doc,setDoc,collection,addDoc,onSnapshot,query,orderBy,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig={apiKey:"AIzaSyB-miFzkg237dcgLk1ZBntCI0SjfHJ9pDo",authDomain:"tss-study.firebaseapp.com",projectId:"tss-study",storageBucket:"tss-study.firebasestorage.app",messagingSenderId:"529233153989",appId:"1:529233153989:web:024e1746241ca4549585ac",measurementId:"G-VH0LT1KTLT"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+let me=null,chatId=null,unsub=null;
+const $=id=>document.getElementById(id);
+window.show=id=>{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active')};
+
+window.signup=async()=>{try{let r=await createUserWithEmailAndPassword(auth,$('email').value,$('pass').value);
+await setDoc(doc(db,'users',r.user.uid),{name:$('name').value||$('email').value,email:$('email').value});}
+catch(e){$('err').innerText=e.message}};
+window.login=async()=>{try{await signInWithEmailAndPassword(auth,$('email').value,$('pass').value)}catch(e){$('err').innerText=e.message}};
+window.logout=()=>signOut(auth);
+
+onAuthStateChanged(auth,u=>{me=u;
+if(!u){$('tabs').style.display='none';show('auth');return}
+$('tabs').style.display='flex';$('me').innerText=u.email;show('chats');loadUsers();loadStudy();});
+
+function loadUsers(){onSnapshot(collection(db,'users'),s=>{$('users').innerHTML='';
+s.forEach(d=>{if(d.id===me.uid)return;let div=document.createElement('div');div.className='card';
+div.innerText='👤 '+d.data().name;div.onclick=()=>openChat(d.id,d.data().name);$('users').appendChild(div)});
+if(!$('users').innerHTML)$('users').innerHTML='<p>No other students yet. Tell a friend to sign up.</p>';})}
+
+function openChat(uid,name){chatId=[me.uid,uid].sort().join('_');$('chatTitle').innerText=name;show('chatroom');
+if(unsub)unsub();unsub=onSnapshot(query(collection(db,'chats',chatId,'messages'),orderBy('time')),s=>{
+$('msgs').innerHTML='';s.forEach(d=>{let m=d.data(),div=document.createElement('div');
+div.className=m.from===me.uid?'msg':'msg2';div.innerText=m.text;$('msgs').appendChild(div)});});}
+
+window.sendMsg=async()=>{if(!$('msgInput').value)return;
+await addDoc(collection(db,'chats',chatId,'messages'),{text:$('msgInput').value,from:me.uid,time:serverTimestamp()});
+$('msgInput').value=''};
+
+window.saveNote=()=>addDoc(collection(db,'users',me.uid,'notes'),{title:$('noteTitle').value,text:$('noteText').value,time:serverTimestamp()});
+window.saveTT=()=>addDoc(collection(db,'users',me.uid,'timetable'),{day:$('ttDay').value,what:$('ttWhat').value,time:serverTimestamp()});
+
+function loadStudy(){
+onSnapshot(collection(db,'users',me.uid,'notes'),s=>{$('notes').innerHTML='';
+s.forEach(d=>$('notes').innerHTML+=`<div class="card"><b>${d.data().title}</b><br>${d.data().text}</div>`)});
+onSnapshot(collection(db,'users',me.uid,'timetable'),s=>{$('tts').innerHTML='';
+s.forEach(d=>$('tts').innerHTML+=`<div class="card"><b>${d.data().day}</b> - ${d.data().what}</div>`)});}
+</script></body></html>
