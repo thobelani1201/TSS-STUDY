@@ -1,27 +1,31 @@
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TSS STUDY</title><meta name="theme-color" content="#0b2a5b">
-<link rel="manifest" href="manifest.json">
+<title>TSS STUDY</title><meta name="theme-color" content="#0b2a5b"><link rel="manifest" href="manifest.json">
 <style>
-*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f0f2f5;color:#111}
-header{background:#0b2a5b;color:#fff;position:sticky;top:0;z-index:5;padding:10px 14px}
+:root{--main:#0b2a5b;--accent:#1877f2;--bg:#f0f2f5;--card:#fff;--text:#111}
+body[data-theme=pink]{--main:#c2185b;--accent:#e91e63;--bg:#fff0f6}
+body[data-theme=purple]{--main:#4a148c;--accent:#7b1fa2;--bg:#f3e5f5}
+body[data-theme=dark]{--main:#111;--accent:#f5b301;--bg:#18191a;--card:#242526;--text:#fff}
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:var(--bg);color:var(--text)}
+header{background:var(--main);color:#fff;position:sticky;top:0;z-index:5;padding:10px 14px}
 .logo{font-size:28px;font-weight:900}.logo span{color:#f5b301}.row{display:flex;gap:8px;align-items:center}.sp{flex:1}
 .icon{border:0;background:#ffffff2b;color:#fff;width:40px;height:40px;border-radius:50%;font-size:19px}
-nav{display:flex;justify-content:space-around;font-size:23px;padding-top:8px}
-main{max-width:620px;margin:auto;padding:10px}.card{background:#fff;border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 1px 3px #ddd}
-input,textarea{width:100%;padding:13px;margin:6px 0;border:1px solid #ccc;border-radius:11px;font-size:16px}
-button{cursor:pointer}.blue{background:#1877f2;color:#fff;border:0;width:100%;padding:13px;border-radius:11px;font-weight:800;font-size:16px}
-.gold{background:#f5b301;color:#071a38;border:0;width:100%;padding:14px;border-radius:13px;font-weight:900;font-size:16px;margin-top:10px}
+nav{display:flex;justify-content:space-around;font-size:22px;padding-top:8px}
+main{max-width:620px;margin:auto;padding:10px}.card{background:var(--card);color:var(--text);border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 1px 3px #0003}
+input,textarea,select{width:100%;padding:13px;margin:6px 0;border:1px solid #ccc;border-radius:11px;font-size:16px;background:var(--card);color:var(--text)}
+button{cursor:pointer}.blue{background:var(--accent);color:#fff;border:0;width:100%;padding:13px;border-radius:11px;font-weight:800}
+.gold{background:#f5b301;color:#071a38;border:0;width:100%;padding:14px;border-radius:13px;font-weight:900;margin-top:10px}
 .green{background:#42b72a;color:#fff;border:0;padding:12px;border-radius:11px;font-weight:800;width:100%;margin-top:10px}
 .white{background:#fff;color:#071a38;border:0;width:100%;padding:13px;border-radius:13px;font-weight:800;margin-top:10px}
 .link{color:#f5b301;background:none;border:0;font-weight:800}.hide{display:none!important}
-.chips{display:flex;gap:7px;overflow:auto}.chip{border:0;background:#e4e6eb;padding:9px 14px;border-radius:20px;white-space:nowrap}
-.chip.on{background:#1877f2;color:#fff}.stories{display:flex;gap:9px;overflow:auto}
-.story{min-width:105px;height:165px;border-radius:13px;background:linear-gradient(#0b2a5b,#1877f2);color:#fff;display:flex;align-items:flex-end;padding:10px;font-weight:700}
-.actions{display:flex;border-top:1px solid #ddd;margin-top:10px;position:relative}
-.actions>button{flex:1;background:none;border:0;padding:11px;font-weight:700;color:#555}.actions>button.on{color:#1877f2}
-.small{color:#666;font-size:13px}.err{color:#ffb3b3}.ok{color:#7dff8a}
-.avatar{width:44px;height:44px;min-width:44px;border-radius:50%;background:#1877f2;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;overflow:hidden}
-.avatar img{width:100%;height:100%;object-fit:cover}.comment{background:#f0f2f5;border-radius:12px;padding:8px;margin:6px 0}
+.chips{display:flex;gap:7px;overflow:auto;padding:4px 0}.chip{border:0;background:#e4e6eb;color:#111;padding:9px 14px;border-radius:20px;white-space:nowrap}
+.chip.on{background:var(--accent);color:#fff}.stories{display:flex;gap:9px;overflow:auto}
+.story{min-width:105px;height:165px;border-radius:13px;background:linear-gradient(var(--main),var(--accent));color:#fff;display:flex;align-items:flex-end;padding:10px;font-weight:700}
+.actions{display:flex;border-top:1px solid #8885;margin-top:10px;position:relative}
+.actions>button{flex:1;background:none;border:0;padding:11px;font-weight:700;color:inherit;opacity:.75}.actions>button.on{color:var(--accent);opacity:1}
+.small{opacity:.65;font-size:13px}.err{color:#ffb3b3}.ok{color:#7dff8a}
+.avatar{width:44px;height:44px;min-width:44px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}.comment{background:#8882;border-radius:12px;padding:8px;margin:6px 0}
+.postImg{width:100%;border-radius:12px;margin-top:8px}
 .cover{min-height:100vh;background:#071a38;color:#fff;display:flex;justify-content:center;padding:24px}
 .coverBox{width:100%;max-width:430px;text-align:center;padding-top:35px}
 .bigLogo{width:110px;height:110px;border-radius:28px;background:#fff;color:#0b2a5b;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;margin:auto}
@@ -29,13 +33,14 @@ button{cursor:pointer}.blue{background:#1877f2;color:#fff;border:0;width:100%;pa
 .modal{position:fixed;inset:0;background:#0008;z-index:9;padding:15px;overflow:auto}.modal .card{max-width:520px;margin:25px auto}
 .picker{display:none;position:absolute;bottom:48px;left:0;background:#fff;border-radius:30px;box-shadow:0 3px 14px #999;padding:7px;z-index:4}
 .picker.show{display:flex}.picker button{border:0;background:none;font-size:30px;padding:3px}
-.userRow{display:flex;gap:10px;align-items:center;padding:12px 2px;border-bottom:1px solid #eee}
-.mini{border:0;background:#1877f2;color:#fff;padding:9px 12px;border-radius:9px;font-weight:800}
+.userRow{display:flex;gap:10px;align-items:center;padding:12px 2px;border-bottom:1px solid #8884}
+.mini{border:0;background:var(--accent);color:#fff;padding:9px 12px;border-radius:9px;font-weight:800}
 .mini.grey{background:#e4e6eb;color:#111}.mini.gold2{background:#f5b301;color:#111}
 #chatBox{height:52vh;overflow:auto;padding:8px}.msg{max-width:78%;padding:10px 13px;border-radius:18px;margin:7px 0;width:fit-content}
-.me{background:#1877f2;color:#fff;margin-left:auto}.them{background:#e4e6eb}
-.sendBtn{background:#1877f2;color:#fff;border:0;width:48px;height:48px;min-width:48px;border-radius:50%;font-size:22px}
+.me{background:var(--accent);color:#fff;margin-left:auto}.them{background:#8883}
+.sendBtn{background:var(--accent);color:#fff;border:0;width:48px;height:48px;min-width:48px;border-radius:50%;font-size:22px}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.grid .card{text-align:center;margin:0;padding:12px 5px}
+.subject{display:flex;justify-content:space-between;padding:14px 4px;border-bottom:1px solid #8884;cursor:pointer}
 </style></head><body>
 
 <section id="auth" class="cover"><div class="coverBox">
@@ -47,12 +52,11 @@ button{cursor:pointer}.blue{background:#1877f2;color:#fff;border:0;width:100%;pa
 <button class="gold" id="loginBtn">Login and start studying</button>
 <button class="white hide" id="installBtn">Install TSS STUDY App</button>
 <p><button class="link" id="forgotBtn">Forgot password?</button></p>
-<button class="green" id="signupBtn">Create new account</button>
-<p id="authMsg"></p></div></section>
+<button class="green" id="signupBtn">Create new account</button><p id="authMsg"></p></div></section>
 
 <section id="verify" class="cover hide"><div class="coverBox">
 <div class="bigLogo">TSS</div><h1>Verify email 📧</h1>
-<p>We sent a verification link to <b id="verifyEmail"></b>.<br>Open Gmail, tap the link, then come back.</p>
+<p>Link sent to <b id="verifyEmail"></b>. Open Gmail, tap link, come back.</p>
 <button class="gold" id="verifiedBtn">I verified, continue</button>
 <button class="white" id="resendBtn">Resend verification email</button>
 <p><button class="link" onclick="logout()">Log out</button></p><p id="verifyMsg"></p></div></section>
@@ -60,20 +64,39 @@ button{cursor:pointer}.blue{background:#1877f2;color:#fff;border:0;width:100%;pa
 <section id="app" class="hide">
 <header><div class="row"><div class="logo">TSS <span>STUDY</span></div><div class="sp"></div>
 <button class="icon" onclick="openInbox()">💬</button><button class="icon" onclick="openSettings()">☰</button></div>
-<nav><span onclick="showPage('feedPage')">🏠</span><span onclick="showPage('peoplePage')">👥</span>
-<span onclick="openInbox()">💬</span><span>🔔</span><span onclick="openSettings()">👤</span></nav></header>
+<nav><span onclick="showPage('feedPage')" title="Home">🏠</span><span onclick="showPage('notesPage')" title="Notes">📚</span>
+<span onclick="showPage('peoplePage')" title="Friends">👥</span><span onclick="openInbox()" title="Inbox">💬</span>
+<span onclick="showPage('notifPage')" title="Notifications">🔔</span><span onclick="openProfile()" title="Profile">👤</span></nav></header>
 
 <main id="feedPage">
-<div class="grid"><div class="card">📚<br><b>My Courses</b></div><div class="card">📝<br><b>Notes</b></div><div class="card">🤝<br><b>Share</b></div></div>
-<br><input id="search" placeholder="Search subject, notes, student..."><div class="chips" id="chips"></div>
+<div class="grid"><div class="card" onclick="showPage('notesPage')">📚<br><b>My Courses</b></div>
+<div class="card" onclick="showPage('notesPage')">📝<br><b>Notes</b></div>
+<div class="card" onclick="shareApp()">🤝<br><b>Share</b></div></div><br>
+<input id="search" placeholder="Search posts, subjects, students..."><div class="chips" id="chips"></div>
 <div class="card"><textarea id="postText" placeholder="What's on your mind?"></textarea>
-<input id="subject" placeholder="Subject e.g. Maths"><button class="blue" id="postBtn">Post</button><p id="postMsg"></p></div>
+<select id="subject"><option>School Life</option><option>TSS Updates</option><option>Jokes</option><option>Soccer</option>
+<option>Music</option><option>World Updates</option><option>Maths</option><option>Life Sciences</option>
+<option>English</option><option>Physical Sciences</option><option>General</option></select>
+<button class="blue" id="postBtn">Post</button><p id="postMsg"></p></div>
 <div class="stories"><div class="story">Create story +</div><div class="story">Ayanda K.</div><div class="story">Sipho M.</div><div class="story">Study Tips</div></div>
 <div id="feed"></div></main>
 
-<main id="peoplePage" class="hide"><div class="card"><h2>People 👥</h2>
+<main id="notesPage" class="hide"><div class="card"><h2>📚 Notes</h2>
+<div class="chips"><button class="chip on" onclick="drawNotes(10,this)">Grade 10</button>
+<button class="chip" onclick="drawNotes(11,this)">Grade 11</button>
+<button class="chip" onclick="drawNotes(12,this)">Grade 12</button></div>
+<div id="notesList"></div></div></main>
+
+<main id="peoplePage" class="hide"><div class="card"><h2>Friends 👥</h2>
 <h3>Friend requests</h3><div id="requestsList">None</div><hr>
 <h3>Students</h3><div id="peopleList">Loading...</div></div></main>
+
+<main id="notifPage" class="hide"><div class="card"><h2>Notifications 🔔</h2><div id="notifList"></div></div></main>
+
+<main id="profilePage" class="hide"><div class="card" style="text-align:center">
+<div class="avatar" id="profAvatar" style="width:100px;height:100px;margin:auto;font-size:40px">S</div>
+<h2 id="profName">Student</h2><p id="profBio" class="small"></p><p id="profInfo"></p>
+<button class="blue" onclick="openSettings()">Edit Profile</button></div></main>
 
 <main id="inboxPage" class="hide"><div class="card"><h2>Inbox 💬</h2>
 <div class="row"><button class="chip on" id="tabChats" onclick="inboxTab('chats')">Chats</button>
@@ -92,16 +115,26 @@ button{cursor:pointer}.blue{background:#1877f2;color:#fff;border:0;width:100%;pa
 <label>Full name</label><input id="sName"><label>Bio</label><input id="sBio">
 <label>School</label><input id="sSchool"><label>Grade</label><input id="sGrade">
 <label>Phone number</label><input id="sPhone"><label>Profile photo link</label><input id="sPhoto">
+<label>Theme</label><select id="sTheme" onchange="setTheme(this.value)">
+<option value="">Blue</option><option value="pink">Pink</option><option value="dark">Dark</option><option value="purple">Purple</option></select>
+<label>Language / Ulimi</label><select id="sLang" onchange="setLang(this.value)">
+<option value="en">English</option><option value="zu">isiZulu</option></select>
 <p class="small">Email: <span id="sEmail"></span> <span id="sVerified"></span></p>
 <button class="blue" id="saveSettings">Save details</button>
+<button class="gold" onclick="loadDemo()">🧪 Load Demo Posts & Texts</button>
+<button class="white" style="border:1px solid #ccc" onclick="clearDemo()">🗑️ Clear Demo</button>
 <button class="green" id="changePass">Send password reset email</button>
 <p><button class="mini grey" onclick="closeSettings()">Close</button>
 <button class="mini grey" onclick="logout()">Log out</button></p><p id="setMsg"></p></div></div>
 
 <script>
 let installPrompt;addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;installBtn.classList.remove("hide")});
-installBtn.onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice}};
+installBtn.onclick=async()=>{if(installPrompt)installPrompt.prompt()};
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+function setTheme(t){document.body.dataset.theme=t;localStorage.tssTheme=t}
+function setLang(l){localStorage.tssLang=l;search.placeholder=l=="zu"?"Sesha okuthunyelwe, izifundo...":"Search posts, subjects, students...";
+postText.placeholder=l=="zu"?"Ucabangani?":"What's on your mind?";msgInput.placeholder=l=="zu"?"Bhala umlayezo...":"Type a message..."}
+setTheme(localStorage.tssTheme||"");
 </script>
 
 <script type="module">
@@ -109,99 +142,140 @@ import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-ap
 import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,sendEmailVerification,updateProfile,signOut,onAuthStateChanged,reload}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import{getFirestore,collection,addDoc,doc,getDoc,setDoc,updateDoc,deleteDoc,deleteField,onSnapshot,query,where,orderBy,serverTimestamp,arrayUnion,arrayRemove}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyB-miFzkg237dcgLk1ZBntCI0SjfHJ9pDo",authDomain:"tss-study.firebaseapp.com",projectId:"tss-study",storageBucket:"tss-study.firebasestorage.app",messagingSenderId:"529233153989",appId:"1:529233153989:web:024e1746241ca4549585ac",measurementId:"G-VH0LT1KTLT"};
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-const $=id=>document.getElementById(id);
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
 let user=null,profile={},posts=[],users=[],requests=[],chats=[],filter="All",signupMode=false,chatWith=null,unsubChat=null,holdTimer=null,held=false,tab="chats";
+let demoOn=localStorage.tssDemo=="1",demoReact=JSON.parse(localStorage.tssDemoReact||"{}");
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const REACTIONS=[["👍","Like"],["❤️","Love"],["😍","Heart eyes"],["🥺","Begging eyes"],["😂","Laughing"],["😮","Wow"],["😢","Sad"],["😡","Angry"]];
 const friends=()=>profile.friends||[],best=()=>profile.bestFriends||[];
+const DEMO=[
+{id:"demo1",demo:1,authorName:"tss study",authorPhoto:"https://i.pravatar.cc/100?img=3",subject:"TSS Updates",text:"📢 DEMO: Welcome to TSS! Home = entertainment, Notes = study Grade 10-12.",base:250,baseEmoji:"❤️",comments:[{name:"Thabo",text:"This is our app! 🔥"}]},
+{id:"demo2",demo:1,authorName:"School Life",authorPhoto:"https://i.pravatar.cc/100?img=47",subject:"Jokes",text:"😂 DEMO JOKE: Teacher: Why is your homework blank? Student: I used invisible ink, sir.",base:189,baseEmoji:"😂",comments:[{name:"Sipho",text:"😂😂😂"}]},
+{id:"demo3",demo:1,authorName:"Soccer Zone",authorPhoto:"https://i.pravatar.cc/100?img=12",subject:"Soccer",text:"⚽ DEMO SOCCER: Predict score: Chiefs vs Pirates?",img:"https://picsum.photos/600/350?random=1",base:320,baseEmoji:"😍",comments:[{name:"Lunga",text:"2-1 Chiefs"}]},
+{id:"demo4",demo:1,authorName:"Music Corner",authorPhoto:"https://i.pravatar.cc/100?img=32",subject:"Music",text:"🎵 DEMO MUSIC: Which song are you playing before studying?",base:97,baseEmoji:"❤️",comments:[]},
+{id:"demo5",demo:1,authorName:"World Updates",authorPhoto:"https://i.pravatar.cc/100?img=15",subject:"World Updates",text:"🌍 DEMO UPDATE: Matric exams approaching. Grade 12, check Notes.",img:"https://picsum.photos/600/350?random=2",base:143,baseEmoji:"🥺",comments:[]},
+{id:"demo6",demo:1,authorName:"Ayanda K.",authorPhoto:"https://i.pravatar.cc/100?img=47",subject:"School Life",text:"DEMO: I finished Life Sciences revision. Who wants to study genetics with me?",base:76,baseEmoji:"😍",comments:[]}];
+const DEMO_PEOPLE=[["Ayanda K.","Grade 12","Durban High",47],["Sipho M.","Grade 11","KZN Secondary",12],
+["Nomsa D.","Grade 10","Ubuntu High",32],["Thabo N.","Grade 12","Phoenix Secondary",15]];
 
 $("signupBtn").onclick=async()=>{
- if(!signupMode){signupMode=true;$("name").classList.remove("hide");$("signupBtn").textContent="Sign up now";$("authMsg").textContent="Write name, email, password. Then verify email.";return}
+ if(!signupMode){signupMode=true;$("name").classList.remove("hide");$("signupBtn").textContent="Sign up now";return}
  try{const c=await createUserWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
  await updateProfile(c.user,{displayName:$("name").value.trim()||"Student"});
  await setDoc(doc(db,"users",c.user.uid),{name:$("name").value.trim(),email:c.user.email,friends:[],bestFriends:[],createdAt:serverTimestamp()});
  await sendEmailVerification(c.user)}catch(e){$("authMsg").innerHTML="<span class=err>"+esc(e.code)+"</span>"}};
 $("loginBtn").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}catch(e){$("authMsg").innerHTML="<span class=err>"+esc(e.code)+"</span>"}};
 $("forgotBtn").onclick=async()=>{const em=$("email").value.trim();if(!em){$("authMsg").textContent="Type your email first.";return}
- try{await sendPasswordResetEmail(auth,em);$("authMsg").innerHTML="<span class=ok>Reset email sent. Check Gmail/Spam.</span>"}catch(e){$("authMsg").textContent=e.code}};
-$("resendBtn").onclick=async()=>{try{await sendEmailVerification(user);$("verifyMsg").textContent="Sent again. Check Gmail/Spam."}catch(e){$("verifyMsg").textContent=e.code}};
-$("verifiedBtn").onclick=async()=>{await reload(user);user.emailVerified?showApp():$("verifyMsg").textContent="Not verified yet. Tap link in Gmail."};
+ try{await sendPasswordResetEmail(auth,em);$("authMsg").innerHTML="<span class=ok>Reset email sent.</span>"}catch(e){$("authMsg").textContent=e.code}};
+$("resendBtn").onclick=async()=>{try{await sendEmailVerification(user);$("verifyMsg").textContent="Sent again."}catch(e){$("verifyMsg").textContent=e.code}};
+$("verifiedBtn").onclick=async()=>{await reload(user);user.emailVerified?showApp():$("verifyMsg").textContent="Not verified yet."};
 window.logout=()=>signOut(auth);
-
 async function loadProfile(){const s=await getDoc(doc(db,"users",user.uid));profile=s.exists()?s.data():{};
  if(!s.exists()){profile={name:user.displayName||"Student",email:user.email,friends:[],bestFriends:[]};await setDoc(doc(db,"users",user.uid),profile)}}
 async function showApp(){$("auth").classList.add("hide");$("verify").classList.add("hide");$("app").classList.remove("hide");
- await loadProfile();listenPosts();listenUsers();listenRequests();listenChats()}
+ await loadProfile();listenPosts();listenUsers();listenRequests();listenChats();drawNotes(12);drawNotifs();setLang(localStorage.tssLang||"en")}
 onAuthStateChanged(auth,async u=>{user=u;
  if(!u){$("auth").classList.remove("hide");$("app").classList.add("hide");$("verify").classList.add("hide");return}
  await reload(u);
  if(!u.emailVerified){$("auth").classList.add("hide");$("app").classList.add("hide");$("verify").classList.remove("hide");$("verifyEmail").textContent=u.email;return}
  showApp()});
 
-window.showPage=id=>{["feedPage","peoplePage","inboxPage","chatPage"].forEach(x=>$(x).classList.toggle("hide",x!=id))};
-const subjects=["All","Maths","Life Sciences","English","Physical Sciences","General"];
-$("chips").innerHTML=subjects.map(s=>`<button class="chip ${s=="All"?"on":""}" onclick="setFilter('${s}',this)">${s}</button>`).join("");
-window.setFilter=(s,b)=>{filter=s;document.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));b.classList.add("on");render()};
+window.showPage=id=>{["feedPage","notesPage","peoplePage","inboxPage","chatPage","notifPage","profilePage"].forEach(x=>$(x).classList.toggle("hide",x!=id))};
+window.shareApp=async()=>{await navigator.clipboard.writeText(location.href);alert("App link copied. Share it!")};
+const cats=["All","TSS Updates","Jokes","Soccer","Music","World Updates","School Life","Maths","Life Sciences","English","Physical Sciences"];
+$("chips").innerHTML=cats.map(s=>`<button class="chip ${s=="All"?"on":""}" onclick="setFilter('${s}',this)">${s}</button>`).join("");
+window.setFilter=(s,b)=>{filter=s;b.parentNode.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));b.classList.add("on");render()};
 $("search").oninput=render;
 $("postBtn").onclick=async()=>{if(!$("postText").value.trim())return;
- await addDoc(collection(db,"posts"),{text:$("postText").value.trim(),subject:$("subject").value.trim()||"General",authorId:user.uid,
+ await addDoc(collection(db,"posts"),{text:$("postText").value.trim(),subject:$("subject").value,authorId:user.uid,
  authorName:profile.name||"Student",authorPhoto:profile.photo||"",reactions:{},comments:[],shares:0,createdAt:serverTimestamp()});
- $("postText").value="";$("subject").value="";$("postMsg").textContent="Posted ✅"};
+ $("postText").value="";$("postMsg").textContent="Posted ✅"};
 function listenPosts(){onSnapshot(query(collection(db,"posts"),orderBy("createdAt","desc")),s=>{posts=s.docs.map(d=>({id:d.id,...d.data()}));render()})}
-function render(){const q=$("search").value.toLowerCase();
- $("feed").innerHTML=posts.filter(p=>(filter=="All"||p.subject==filter)&&JSON.stringify(p).toLowerCase().includes(q)).map(p=>{
- const r=p.reactions||{},mine=r[user.uid]||"",vals=Object.values(r),top=[...new Set(vals)].slice(0,3).join("");
+function render(){const q=$("search").value.toLowerCase(),all=[...(demoOn?DEMO:[]),...posts];
+ $("feed").innerHTML=all.filter(p=>(filter=="All"||p.subject==filter)&&JSON.stringify(p).toLowerCase().includes(q)).map(p=>{
+ const mine=p.demo?(demoReact[p.id]||""):(p.reactions||{})[user.uid]||"";
+ const count=p.demo?p.base+(mine?1:0):Object.values(p.reactions||{}).length;
+ const top=p.demo?p.baseEmoji:[...new Set(Object.values(p.reactions||{}))].slice(0,3).join("");
  const label=REACTIONS.find(x=>x[0]==mine)?.[1]||"Like";
  const comments=(p.comments||[]).map(c=>`<div class=comment><b>${esc(c.name)}</b><br>${esc(c.text)}</div>`).join("");
  return `<div class=card><div class=row><div class=avatar>${p.authorPhoto?`<img src="${esc(p.authorPhoto)}">`:esc((p.authorName||"S")[0])}</div>
- <div><b>${esc(p.authorName||"Student")}</b><div class=small>🌍 Public</div></div></div>
- <h3>${esc(p.subject||"General")}</h3><p>${esc(p.text||"")}</p>
- <div>${top||"👍"} ${vals.length} • ${(p.comments||[]).length} comments • ${p.shares||0} shares</div>
- <div class=actions><div class=picker id="pick-${p.id}">${REACTIONS.map(x=>`<button onclick="react('${p.id}','${x[0]}')">${x[0]}</button>`).join("")}</div>
- <button class="${mine?"on":""}" onpointerdown="holdStart('${p.id}')" onpointerup="holdEnd()" onpointerleave="holdEnd()" onclick="tapLike('${p.id}','${mine}')">${mine||"👍"} ${label}</button>
+ <div><b>${esc(p.authorName||"Student")}</b><div class=small>${esc(p.subject||"General")} • 🌍 Public</div></div></div>
+ <p>${esc(p.text||"")}</p>${p.img?`<img class=postImg src="${p.img}">`:""}
+ <div>${top||"👍"} ${count} • ${(p.comments||[]).length} comments • ${p.shares||0} shares</div>
+ <div class=actions><div class=picker id="pick-${p.id}">${REACTIONS.map(x=>`<button onclick="react('${p.id}','${x[0]}',${p.demo?1:0})">${x[0]}</button>`).join("")}</div>
+ <button class="${mine?"on":""}" onpointerdown="holdStart('${p.id}')" onpointerup="holdEnd()" onpointerleave="holdEnd()" onclick="tapLike('${p.id}','${mine}',${p.demo?1:0})">${mine||"👍"} ${label}</button>
  <button onclick="document.getElementById('c-${p.id}').focus()">💬 Comment</button>
- <button onclick="sharePost('${p.id}')">↗ Share</button></div>
+ <button onclick="sharePost('${p.id}',${p.demo?1:0})">↗ Share</button></div>
  <div class=small>Hold Like to choose reaction</div>${comments}
- <div class=row><input id="c-${p.id}" placeholder="Write a comment..."><button class=sendBtn onclick="addComment('${p.id}')">➤</button></div></div>`}).join("")||"<div class=card>No posts yet.</div>"}
+ <div class=row><input id="c-${p.id}" placeholder="Write a comment..."><button class=sendBtn onclick="addComment('${p.id}',${p.demo?1:0})">➤</button></div></div>`}).join("")||"<div class=card>No posts. Load Demo in Settings ⚙️</div>"}
 window.holdStart=id=>{held=false;holdTimer=setTimeout(()=>{held=true;document.querySelectorAll(".picker").forEach(x=>x.classList.remove("show"));$("pick-"+id).classList.add("show")},450)};
 window.holdEnd=()=>clearTimeout(holdTimer);
-window.tapLike=async(id,mine)=>{if(held){held=false;return}await updateDoc(doc(db,"posts",id),{["reactions."+user.uid]:mine?deleteField():"👍"})};
-window.react=async(id,e)=>{$("pick-"+id).classList.remove("show");await updateDoc(doc(db,"posts",id),{["reactions."+user.uid]:e})};
-window.addComment=async id=>{const i=$("c-"+id);if(!i.value.trim())return;
+window.tapLike=async(id,mine,demo)=>{if(held){held=false;return}
+ if(demo){mine?delete demoReact[id]:demoReact[id]="👍";localStorage.tssDemoReact=JSON.stringify(demoReact);render();return}
+ await updateDoc(doc(db,"posts",id),{["reactions."+user.uid]:mine?deleteField():"👍"})};
+window.react=async(id,e,demo)=>{$("pick-"+id).classList.remove("show");
+ if(demo){demoReact[id]=e;localStorage.tssDemoReact=JSON.stringify(demoReact);render();return}
+ await updateDoc(doc(db,"posts",id),{["reactions."+user.uid]:e})};
+window.addComment=async(id,demo)=>{const i=$("c-"+id);if(!i.value.trim())return;
+ if(demo){DEMO.find(p=>p.id==id).comments.push({name:profile.name||"Me",text:i.value.trim()});render();return}
  await updateDoc(doc(db,"posts",id),{comments:arrayUnion({uid:user.uid,name:profile.name||"Student",text:i.value.trim(),time:Date.now()})})};
-window.sharePost=async id=>{await navigator.clipboard.writeText(location.href);alert("Link copied!");
- const p=posts.find(x=>x.id==id);await updateDoc(doc(db,"posts",id),{shares:(p.shares||0)+1})};
+window.sharePost=async(id,demo)=>{await navigator.clipboard.writeText(location.href);alert("Link copied!");
+ if(!demo){const p=posts.find(x=>x.id==id);await updateDoc(doc(db,"posts",id),{shares:(p.shares||0)+1})}};
+window.loadDemo=()=>{demoOn=true;localStorage.tssDemo="1";closeSettings();showPage("feedPage");render();renderPeople();drawNotifs();alert("Demo loaded! Home, Friends, Inbox, Notifications")};
+window.clearDemo=()=>{demoOn=false;localStorage.removeItem("tssDemo");render();renderPeople();alert("Demo cleared")};
 
-/* PEOPLE + FRIENDS */
+/* NOTES */
+const SUBJECTS=["Maths","Maths Literacy","English","isiZulu","Life Sciences","Physical Sciences","Accounting","Business Studies","Geography","History","Tourism","Life Orientation"];
+window.drawNotes=(g,b)=>{if(b){b.parentNode.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));b.classList.add("on")}
+ $("notesList").innerHTML=SUBJECTS.map(s=>`<div class=subject onclick="openSubject('${s}',${g})"><span>📘 <b>${s}</b></span><span class=small>Grade ${g} ›</span></div>`).join("")};
+window.openSubject=(s,g)=>{filter=s;showPage("feedPage");render();alert("Grade "+g+" "+s+" notes: posts below. Past papers coming next.")};
+
+/* PEOPLE */
 function listenUsers(){onSnapshot(collection(db,"users"),s=>{users=s.docs.map(d=>({id:d.id,...d.data()}));
  const me=users.find(u=>u.id==user.uid);if(me)profile=me;renderPeople();renderInbox()})}
-function listenRequests(){onSnapshot(collection(db,"friendRequests"),s=>{requests=s.docs.map(d=>({id:d.id,...d.data()}));renderPeople()})}
+function listenRequests(){onSnapshot(collection(db,"friendRequests"),s=>{requests=s.docs.map(d=>({id:d.id,...d.data()}));renderPeople();drawNotifs()})}
 function renderPeople(){
  const incoming=requests.filter(r=>r.to==user.uid&&r.status=="pending");
- $("requestsList").innerHTML=incoming.map(r=>`<div class=userRow><div class=avatar>${esc((r.fromName||"S")[0])}</div>
+ $("requestsList").innerHTML=(incoming.map(r=>`<div class=userRow><div class=avatar>${esc((r.fromName||"S")[0])}</div>
  <div class=sp><b>${esc(r.fromName)}</b><div class=small>wants to be your friend</div></div>
  <button class=mini onclick="acceptFriend('${r.id}','${r.from}')">Accept</button>
- <button class="mini grey" onclick="declineFriend('${r.id}')">Decline</button></div>`).join("")||"No requests";
+ <button class="mini grey" onclick="declineFriend('${r.id}')">Decline</button></div>`).join("")
+ +(demoOn?`<div class=userRow><div class=avatar><img src="https://i.pravatar.cc/100?img=47"></div>
+ <div class=sp><b>Ayanda K. (Demo)</b><div class=small>Hi, can we study Life Sciences together?</div></div>
+ <button class=mini onclick="alert('Demo accepted ✅')">Accept</button></div>`:""))||"No requests";
  $("peopleList").innerHTML=users.filter(u=>u.id!=user.uid).map(u=>{
   const isF=friends().includes(u.id),isBest=best().includes(u.id);
   const sent=requests.some(r=>r.from==user.uid&&r.to==u.id&&r.status=="pending");
   const got=requests.some(r=>r.from==u.id&&r.to==user.uid&&r.status=="pending");
-  let btn=isF?`<button class="mini ${isBest?"gold2":"grey"}" onclick="toggleBest('${u.id}',${isBest})">${isBest?"⭐ Best friend":"☆ Best friend"}</button>`
+  let btn=isF?`<button class="mini ${isBest?"gold2":"grey"}" onclick="toggleBest('${u.id}',${isBest})">${isBest?"⭐ Best":"☆ Best"}</button>`
    :sent?`<button class="mini grey">Requested</button>`
    :got?`<button class=mini onclick="acceptFriend('${u.id}_${user.uid}','${u.id}')">Accept</button>`
    :`<button class=mini onclick="addFriend('${u.id}')">Add Friend</button>`;
   return `<div class=userRow><div class=avatar>${u.photo?`<img src="${esc(u.photo)}">`:esc((u.name||"S")[0])}</div>
-  <div class=sp><b>${esc(u.name||"Student")}</b><div class=small>${esc(u.bio||u.school||"")}</div></div>
-  ${btn}<button class="mini grey" onclick="openChat('${u.id}')">💬</button></div>`}).join("")||"No other students yet."}
-window.addFriend=async id=>{await setDoc(doc(db,"friendRequests",user.uid+"_"+id),
- {from:user.uid,fromName:profile.name||"Student",to:id,status:"pending",createdAt:serverTimestamp()})};
+  <div class=sp><b>${esc(u.name||"Student")}</b><div class=small>${esc(u.grade||"")} ${esc(u.school||"")}</div></div>
+  ${btn}<button class="mini grey" onclick="openChat('${u.id}')">💬</button></div>`}).join("")
+ +(demoOn?DEMO_PEOPLE.map(p=>`<div class=userRow><div class=avatar><img src="https://i.pravatar.cc/100?img=${p[3]}"></div>
+ <div class=sp><b>${p[0]} (Demo)</b><div class=small>${p[1]} • ${p[2]}</div></div>
+ <button class=mini onclick="this.textContent='Requested'">Add Friend</button></div>`).join(""):"")
+ ||"No other students yet."}
+window.addFriend=async id=>{await setDoc(doc(db,"friendRequests",user.uid+"_"+id),{from:user.uid,fromName:profile.name||"Student",to:id,status:"pending",createdAt:serverTimestamp()})};
 window.acceptFriend=async(reqId,other)=>{await updateDoc(doc(db,"friendRequests",reqId),{status:"accepted"});
  await updateDoc(doc(db,"users",user.uid),{friends:arrayUnion(other)});
  await updateDoc(doc(db,"users",other),{friends:arrayUnion(user.uid)})};
 window.declineFriend=async id=>{await deleteDoc(doc(db,"friendRequests",id))};
-window.toggleBest=async(id,isBest)=>{await updateDoc(doc(db,"users",user.uid),
- {bestFriends:isBest?arrayRemove(id):arrayUnion(id)})};
+window.toggleBest=async(id,isBest)=>{await updateDoc(doc(db,"users",user.uid),{bestFriends:isBest?arrayRemove(id):arrayUnion(id)})};
+
+/* NOTIFICATIONS + PROFILE */
+function drawNotifs(){const n=requests.filter(r=>r.to==user?.uid&&r.status=="pending").length;
+ $("notifList").innerHTML=`
+ <div class=userRow onclick="showPage('peoplePage')">👥<div><b>Friend requests</b><div class=small>${n} waiting</div></div></div>
+ <div class=userRow onclick="openInbox()">💬<div><b>Messages</b><div class=small>Check chats and message requests</div></div></div>
+ <div class=userRow onclick="showPage('notesPage')">📚<div><b>Study reminder</b><div class=small>Grade 10-12 notes are ready</div></div></div>
+ ${demoOn?`<div class=userRow>❤️<div><b>Ayanda reacted to your post (Demo)</b><div class=small>Heart eyes 😍</div></div></div>`:""}`}
+window.openProfile=async()=>{await loadProfile();showPage("profilePage");
+ $("profName").textContent=profile.name||"Student";$("profBio").textContent=profile.bio||"";
+ $("profInfo").textContent=[profile.grade,profile.school].filter(Boolean).join(" • ");
+ $("profAvatar").innerHTML=profile.photo?`<img src="${esc(profile.photo)}">`:esc((profile.name||"S")[0])};
 
 /* INBOX */
 window.openInbox=()=>{showPage("inboxPage");renderInbox()};
@@ -211,12 +285,14 @@ function listenChats(){onSnapshot(query(collection(db,"chats"),where("participan
 function renderInbox(){if(!user)return;
  const rows=chats.map(c=>{const otherId=(c.participants||[]).find(x=>x!=user.uid);
   const u=users.find(x=>x.id==otherId)||{id:otherId,name:"Student"};
-  return{...c,otherId,u,isFriend:friends().includes(otherId)}})
-  .filter(c=>tab=="chats"?c.isFriend:!c.isFriend);
+  return{...c,otherId,u,isFriend:friends().includes(otherId)}}).filter(c=>tab=="chats"?c.isFriend:!c.isFriend);
  $("inboxList").innerHTML=rows.map(c=>`<div class=userRow onclick="openChat('${c.otherId}')">
  <div class=avatar>${esc((c.u.name||"S")[0])}</div><div class=sp><b>${esc(c.u.name||"Student")}</b>
  <div class=small>${esc(c.lastText||"")}</div></div></div>`).join("")
- ||(tab=="chats"?"No chats yet. Go to 👥 People and message a friend.":"No message requests.")};
+ +(demoOn&&tab=="requests"?`<div class=userRow><div class=avatar><img src="https://i.pravatar.cc/100?img=47"></div>
+ <div class=sp><b>Ayanda K. (Demo)</b><div class=small>Hi, can we study Life Sciences together?</div></div>
+ <button class=mini onclick="alert('Demo message accepted ✅')">Accept</button></div>`:"")
+ ||(tab=="chats"?"No chats yet. Go to 👥 Friends.":"No message requests.")};
 window.openChat=id=>{const u=users.find(x=>x.id==id)||{id,name:"Student"};chatWith=u;
  showPage("chatPage");$("chatName").textContent=u.name||"Student";$("chatAvatar").textContent=(u.name||"S")[0];
  const chatId=[user.uid,id].sort().join("_");if(unsubChat)unsubChat();
@@ -232,6 +308,7 @@ window.sendMsg=async()=>{const t=$("msgInput").value.trim();if(!t||!chatWith)ret
 window.openSettings=async()=>{await loadProfile();$("settings").classList.remove("hide");
  $("sName").value=profile.name||"";$("sBio").value=profile.bio||"";$("sSchool").value=profile.school||"";
  $("sGrade").value=profile.grade||"";$("sPhone").value=profile.phone||"";$("sPhoto").value=profile.photo||"";
+ $("sTheme").value=localStorage.tssTheme||"";$("sLang").value=localStorage.tssLang||"en";
  $("sEmail").textContent=user.email;$("sVerified").textContent=user.emailVerified?"✅ Verified":"❌"};
 window.closeSettings=()=>$("settings").classList.add("hide");
 $("saveSettings").onclick=async()=>{profile={...profile,name:$("sName").value.trim(),bio:$("sBio").value.trim(),
