@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tobelani Music</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1db954">
+<style>
+body{margin:0;background:#121212;color:#fff;font-family:Arial;text-align:center}
+#head{background:#000;padding:14px;font-weight:bold;font-size:20px}#head span{color:#1db954}
+.tab{flex:1;padding:13px;background:#222;border:0;color:#aaa;font-weight:bold}.tab.on{background:#1db954;color:#000}
+#tabs{display:flex}
+#art{width:170px;height:170px;background:#222;border-radius:12px;margin:14px auto;display:flex;align-items:center;justify-content:center;font-size:70px}
+#title{font-weight:bold;padding:0 10px}#artist{color:#aaa;font-size:13px}
+#seek{height:8px;background:#333;margin:12px 20px;border-radius:10px;overflow:hidden}#fill{height:100%;width:0%;background:#1db954}
+#times{display:flex;justify-content:space-between;padding:0 20px;font-size:12px;color:#aaa}
+button{border:0;border-radius:20px;padding:11px 13px;font-weight:bold;color:#fff;margin:4px}
+.green{background:#1db954;color:#000}.blue{background:#1877f2}.dark{background:#333}
+.playBtn{background:#fff;color:#000;width:72px;height:72px;border-radius:50%;font-size:28px}
+.song{padding:12px;border-bottom:1px solid #222;text-align:left;display:flex;justify-content:space-between}
+.song.playing{color:#1db954}
+.box{background:#1a1a1a;margin:10px;padding:12px;border-radius:12px;text-align:left}
+input[type=text]{width:70%;padding:12px;border-radius:20px;border:0}
+</style></head><body>
+<div id="head">🎵 <span>TOBELANI</span> MUSIC</div>
+<div id="tabs">
+<button class="tab on" id="t1" onclick="showTab('home')">🏠 Home</button>
+<button class="tab" id="t2" onclick="showTab('search')">🔍 Search</button>
+<button class="tab" id="t3" onclick="showTab('files')">📱 My Files</button>
+</div>
+
+<div id="art">🎵</div>
+<div id="title">No song playing</div>
+<div id="artist">Tobelani Music</div>
+<div id="seek" onclick="seek(event)"><div id="fill"></div></div>
+<div id="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+<div><button class="blue" onclick="prevSong()">⏮️</button><button class="playBtn" onclick="togglePlay()" id="playBtn">▶️</button><button class="blue" onclick="nextSong()">⏭️</button></div>
+<p id="status" style="color:#aaa;font-size:13px">Free Plan - 30 sec previews online, Full songs from My Files</p>
+
+<div id="homePage">
+<div class="box"><b>🕒 LAST PLAYED</b><div id="lastPlayed">Nothing yet</div></div>
+<div class="box"><b>🔥 MOST PLAYED</b><div id="mostPlayed">Nothing yet</div></div>
+<div class="box"><b>🎵 MY PLAYLIST</b><div id="playlist">Empty - Add from Search (+) or My Files</div></div>
+</div>
+
+<div id="searchPage" style="display:none">
+<input type="text" id="q" placeholder="Search song..."><button class="green" onclick="searchOnline()">Search</button>
+<div id="onlineList"></div>
+</div>
+
+<div id="filesPage" style="display:none">
+<input type="file" id="files" accept="audio/*" multiple style="width:90%;padding:10px;background:#222;border-radius:10px;color:#fff">
+<p style="color:#aaa;font-size:12px">Your files = Full song, offline</p>
+<div id="localList"></div>
+</div>
+
+<audio id="player" style="display:none"></audio>
+<script>
+var player=document.getElementById('player');
+var playlist=JSON.parse(localStorage.getItem('tob_playlist')||'[]');
+var counts=JSON.parse(localStorage.getItem('tob_counts')||'{}');
+var last=JSON.parse(localStorage.getItem('tob_last')||'[]');
+var localSongs=[], onlineSongs=[], curList='playlist', curIdx=-1;
+function fmt(s){if(!s||isNaN(s))return '0:00';var m=Math.floor(s/60),sec=Math.floor(s%60);return m+':'+(sec<10?'0':'')+sec;}
+function showTab(t){
+ document.getElementById('homePage').style.display=t=='home'?'block':'none';
+ document.getElementById('searchPage').style.display=t=='search'?'block':'none';
+ document.getElementById('filesPage').style.display=t=='files'?'block':'none';
+ document.getElementById('t1').className='tab '+(t=='home'?'on':'');
+ document.getElementById('t2').className='tab '+(t=='search'?'on':'');
+ document.getElementById('t3').className='tab '+(t=='files'?'on':'');
+}
+function saveAll(){localStorage.setItem('tob_playlist',JSON.stringify(playlist));localStorage.setItem('tob_counts',JSON.stringify(counts));localStorage.setItem('tob_last',JSON.stringify(last));renderAll();}
+function renderAll(){
+ // playlist
+ var h='';for(var i=0;i<playlist.length;i++){h+='<div class="song" onclick="playFromPlaylist('+i+')"><span>'+(i+1)+'. '+playlist[i].name+'<br><small style="color:#aaa">'+playlist[i].artist+' • Played '+(counts[playlist[i].name]||0)+'x</small></span><span>▶️</span></div>';}
+ document.getElementById('playlist').innerHTML=h||'Empty';
+ // last played - last 5
+ var lh='';for(var i=0;i<Math.min(5,last.length);i++){lh+='<div onclick="playByName(\''+last[i].name.replace(/'/g,'')+'\')">🎵 '+last[i].name+' - '+last[i].artist+'</div>';}
+ document.getElementById('lastPlayed').innerHTML=lh||'Nothing yet';
+ // most played - sort by count
+ var sorted=playlist.slice().sort(function(a,b){return (counts[b.name]||0)-(counts[a.name]||0);});
+ var mh='';for(var i=0;i<Math.min(5,sorted.length);i++){if((counts[sorted[i].name]||0)>0)mh+='<div>🔥 '+sorted[i].name+' • '+(counts[sorted[i].name]||0)+' plays</div>';}
+ document.getElementById('mostPlayed').innerHTML=mh||'Nothing yet';
+}
+function addToPlaylist(song){
+ for(var i=0;i<playlist.length;i++){if(playlist[i].name==song.name)return;}
+ playlist.push(song); saveAll(); alert('Added to Playlist: '+song.name);
+}
+function playByName(name){ for(var i=0;i<playlist.length;i++){if(playlist[i].name==name){playFromPlaylist(i);return;}} }
+function playFromPlaylist(i){ curList='playlist'; curIdx=i; var s=playlist[i]; doPlay(s); }
+function doPlay(s){
+ player.src=s.url; player.play();
+ document.getElementById('title').innerText=s.name;
+ document.getElementById('artist').innerText=s.artist;
+ document.getElementById('playBtn').innerText='⏸️';
+ document.getElementById('art').innerText='💿';
+ // counts + last
+ counts[s.name]=(counts[s.name]||0)+1;
+ last.unshift(s); last=last.slice(0,20);
+ saveAll();
+ document.getElementById('status').innerText='Playing: '+s.name;
+ // Lock screen / notification controls - pause/resume from phone
+ if('mediaSession' in navigator){
+  navigator.mediaSession.metadata=new MediaMetadata({title:s.name, artist:s.artist, album:'Tobelani Music'});
+  navigator.mediaSession.setActionHandler('play',function(){player.play();document.getElementById('playBtn').innerText='⏸️';});
+  navigator.mediaSession.setActionHandler('pause',function(){player.pause();document.getElementById('playBtn').innerText='▶️';});
+  navigator.mediaSession.setActionHandler('nexttrack',function(){nextSong();});
+  navigator.mediaSession.setActionHandler('previoustrack',function(){prevSong();});
+ }
+}
+function togglePlay(){
+ if(curIdx==-1 && playlist.length) playFromPlaylist(0);
+ else if(player.paused){player.play();document.getElementById('playBtn').innerText='⏸️';}
+ else {player.pause();document.getElementById('playBtn').innerText='▶️';}
+}
+function nextSong(){ if(playlist.length) playFromPlaylist((curIdx+1)%playlist.length); }
+function prevSong(){ if(playlist.length) playFromPlaylist(curIdx<=0?playlist.length-1:curIdx-1); }
+player.addEventListener('timeupdate',function(){
+ document.getElementById('cur').innerText=fmt(player.currentTime);
+ document.getElementById('dur').innerText=fmt(player.duration);
+ if(player.duration) document.getElementById('fill').style.width=(player.currentTime/player.duration*100)+'%';
+});
+player.addEventListener('ended',function(){ nextSong(); });
+function seek(e){ if(!player.duration) return; var r=document.getElementById('seek').getBoundingClientRect(); player.currentTime=(e.clientX-r.left)/r.width*player.duration; }
+// SEARCH ONLINE
+function searchOnline(){
+ var q=document.getElementById('q').value.trim(); if(!q){alert('Type song');return;}
+ document.getElementById('onlineList').innerHTML='Searching... need WiFi';
+ fetch('https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&media=music&limit=20')
+ .then(function(r){return r.json();})
+ .then(function(d){
+  onlineSongs=[]; for(var i=0;i<d.results.length;i++){var s=d.results[i]; onlineSongs.push({name:s.trackName, artist:s.artistName+' • 30 sec preview', url:s.previewUrl});}
+  var h=''; for(var i=0;i<onlineSongs.length;i++){ h+='<div class="song"><span onclick="playOnline('+i+')">🌍 '+onlineSongs[i].name+'<br><small style="color:#aaa">'+onlineSongs[i].artist+'</small></span><button class="green" onclick="addToPlaylist(onlineSongs['+i+'])">+ Playlist</button></div>'; }
+  document.getElementById('onlineList').innerHTML=h;
+ }).catch(function(){document.getElementById('onlineList').innerHTML='No internet';});
+}
+function playOnline(i){ var s=onlineSongs[i]; addToPlaylist(s); curList='playlist'; curIdx=playlist.length-1; doPlay(s); }
+// FILES
+document.getElementById('files').addEventListener('change',function(e){
+ for(var i=0;i<e.target.files.length;i++){ var f=e.target.files[i]; var s={name:f.name.replace('.mp3',''), artist:'My Files - Full Song', url:URL.createObjectURL(f)}; localSongs.push(s); addToPlaylist(s); }
+ var h=''; for(var i=0;i<localSongs.length;i++){ h+='<div class="song" onclick="playLocal('+i+')"><span>🎵 '+localSongs[i].name+'</span><span>▶️</span></div>'; }
+ document.getElementById('localList').innerHTML=h;
+});
+function playLocal(i){ var s=localSongs[i]; addToPlaylist(s); doPlay(s); }
+renderAll();
+</script></body></html>

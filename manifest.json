@@ -1,18 +1,9 @@
 {
-  "name": "TSS STUDY",
-  "short_name": "TSS STUDY",
-  "description": "Welcome student, start studying and sharing",
-  "start_url": "./index.html",
-  "scope": "./",
+  "name": "Tobelani Music",
+  "short_name": "Tobelani",
+  "start_url": "tobelani-app.html",
   "display": "standalone",
-  "background_color": "#071a38",
-  "theme_color": "#0b2a5b",
-  "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
+  "background_color": "#121212",
+  "theme_color": "#1db954",
+  "icons": [{"src": "https://cdn-icons-png.flaticon.com/512/727/727239.png","sizes": "512x512","type": "image/png"}]
 }
