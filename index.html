@@ -1,411 +1,107 @@
-<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TSS STUDY</title><meta name="theme-color" content="#0b2a5b"><link rel="manifest" href="manifest.json">
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TSS STUDY</title>
 <style>
-:root{--main:#0b2a5b;--accent:#1877f2;--bg:#f0f2f5;--card:#fff;--text:#111}
-body[data-theme=pink]{--main:#c2185b;--accent:#e91e63;--bg:#fff0f6}
-body[data-theme=purple]{--main:#4a148c;--accent:#7b1fa2;--bg:#f3e5f5}
-body[data-theme=dark]{--main:#111;--accent:#f5b301;--bg:#18191a;--card:#242526;--text:#fff}
-*{box-sizing:border-box;font-family:Arial}body{margin:0;background:var(--bg);color:var(--text)}
-header{background:var(--main);color:#fff;position:sticky;top:0;z-index:5;padding:10px 14px}
-.logo{font-size:28px;font-weight:900}.logo span{color:#f5b301}.row{display:flex;gap:8px;align-items:center}.sp{flex:1}
-.icon{border:0;background:#ffffff2b;color:#fff;width:40px;height:40px;border-radius:50%;font-size:19px}
-nav{display:flex;justify-content:space-around;font-size:22px;padding-top:8px}
-main{max-width:620px;margin:auto;padding:10px}.card{background:var(--card);color:var(--text);border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 1px 3px #0003}
-input,textarea,select{width:100%;padding:13px;margin:6px 0;border:1px solid #ccc;border-radius:11px;font-size:16px;background:var(--card);color:var(--text)}
-button{cursor:pointer}.blue{background:var(--accent);color:#fff;border:0;width:100%;padding:13px;border-radius:11px;font-weight:800}
-.gold{background:#f5b301;color:#071a38;border:0;width:100%;padding:14px;border-radius:13px;font-weight:900;margin-top:10px}
-.green{background:#42b72a;color:#fff;border:0;padding:12px;border-radius:11px;font-weight:800;width:100%;margin-top:10px}
-.white{background:#fff;color:#071a38;border:0;width:100%;padding:13px;border-radius:13px;font-weight:800;margin-top:10px}
-.link{color:#f5b301;background:none;border:0;font-weight:800}.hide{display:none!important}
-.chips{display:flex;gap:7px;overflow:auto;padding:4px 0}.chip{border:0;background:#e4e6eb;color:#111;padding:9px 14px;border-radius:20px;white-space:nowrap}
-.chip.on{background:var(--accent);color:#fff}.stories{display:flex;gap:9px;overflow:auto}
-.story{min-width:105px;height:165px;border-radius:13px;background:linear-gradient(var(--main),var(--accent));color:#fff;display:flex;align-items:flex-end;padding:10px;font-weight:700}
-.actions{display:flex;border-top:1px solid #8885;margin-top:10px;position:relative}
-.actions>button{flex:1;background:none;border:0;padding:11px;font-weight:700;color:inherit;opacity:.75}.actions>button.on{color:var(--accent);opacity:1}
-.small{opacity:.65;font-size:13px}.err{color:#ffb3b3}.ok{color:#7dff8a}
-.avatar{width:44px;height:44px;min-width:44px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;overflow:hidden}
-.avatar img{width:100%;height:100%;object-fit:cover}.comment{background:#8882;border-radius:12px;padding:8px;margin:6px 0}
-.postImg{width:100%;border-radius:12px;margin-top:8px}
-.cover{min-height:100vh;background:#071a38;color:#fff;display:flex;justify-content:center;padding:24px}
-.coverBox{width:100%;max-width:430px;text-align:center;padding-top:35px}
-.bigLogo{width:110px;height:110px;border-radius:28px;background:#fff;color:#0b2a5b;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;margin:auto}
-.cover h1{font-size:42px;margin:20px 0 8px}.cover p{color:#d7e6ff;line-height:1.5}
-.modal{position:fixed;inset:0;background:#0008;z-index:9;padding:15px;overflow:auto}.modal .card{max-width:520px;margin:25px auto}
-.picker{display:none;position:absolute;bottom:48px;left:0;background:#fff;border-radius:30px;box-shadow:0 3px 14px #999;padding:7px;z-index:4}
-.picker.show{display:flex}.picker button{border:0;background:none;font-size:30px;padding:3px}
-.userRow{display:flex;gap:10px;align-items:center;padding:12px 2px;border-bottom:1px solid #8884}
-.mini{border:0;background:var(--accent);color:#fff;padding:9px 12px;border-radius:9px;font-weight:800}
-.mini.grey{background:#e4e6eb;color:#111}.mini.gold2{background:#f5b301;color:#111}
-#chatBox{height:52vh;overflow:auto;padding:8px}.msg{max-width:78%;padding:10px 13px;border-radius:18px;margin:7px 0;width:fit-content}
-.me{background:var(--accent);color:#fff;margin-left:auto}.them{background:#8883}
-.sendBtn{background:var(--accent);color:#fff;border:0;width:48px;height:48px;min-width:48px;border-radius:50%;font-size:22px}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.grid .card{text-align:center;margin:0;padding:12px 5px}
-.subject{display:flex;justify-content:space-between;padding:14px 4px;border-bottom:1px solid #8884;cursor:pointer}
+body{font-family:Arial;margin:0;background:#111;color:#fff}
+input,button,textarea{width:100%;padding:14px;margin:6px 0;border-radius:10px;border:0;box-sizing:border-box}
+button{background:#00a884;color:#fff;font-weight:bold}
+.page{display:none;padding:15px;padding-bottom:80px}.active{display:block}
+.card{background:#222;padding:14px;border-radius:12px;margin:8px 0}
+#tabs{position:fixed;bottom:0;left:0;right:0;display:none;background:#222}
+#tabs button{flex:1;border-radius:0;background:#222}
+.msg{background:#005c4b;padding:10px;border-radius:10px;margin:6px 0 6px auto;max-width:80%}
+.msg2{background:#333;padding:10px;border-radius:10px;margin:6px auto 6px 0;max-width:80%}
+#typing{color:#00e676;font-size:13px;height:18px}
 </style></head><body>
 
-<section id="auth" class="cover"><div class="coverBox">
-<div class="bigLogo">TSS</div><h1>TSS STUDY</h1>
-<p>Welcome student, start studying and sharing, we are ready to help unlocking minds.</p>
-<input id="name" class="hide" placeholder="Full name">
-<input id="email" type="email" placeholder="Email or mobile number">
-<input id="password" type="password" placeholder="Password">
-<button class="gold" id="loginBtn">Login and start studying</button>
-<button class="white hide" id="installBtn">Install TSS STUDY App</button>
-<p><button class="link" id="forgotBtn">Forgot password?</button></p>
-<button class="green" id="signupBtn">Create new account</button><p id="authMsg"></p></div></section>
+<div id="auth" class="page active">
+<h1>TSS STUDY</h1><p>Chat + Study</p>
+<input id="name" placeholder="Your name (sign up only)">
+<input id="email" placeholder="Email">
+<input id="pass" type="password" placeholder="Password">
+<button onclick="signup()">Sign Up</button>
+<button onclick="login()">Login</button><p id="err"></p>
+</div>
 
-<section id="verify" class="cover hide"><div class="coverBox">
-<div class="bigLogo">TSS</div><h1>Verify email 📧</h1>
-<p>Link sent to <b id="verifyEmail"></b>. Open Gmail, tap link, come back.</p>
-<button class="gold" id="verifiedBtn">I verified, continue</button>
-<button class="white" id="resendBtn">Resend verification email</button>
-<p><button class="link" onclick="logout()">Log out</button></p><p id="verifyMsg"></p></div></section>
+<div id="chats" class="page"><h2>Chats</h2><div id="users"></div></div>
 
-<section id="app" class="hide">
-<header><div class="row"><div class="logo">TSS <span>STUDY</span></div><div class="sp"></div>
-<button class="icon" onclick="openInbox()">💬</button><button class="icon" onclick="openSettings()">☰</button></div>
-<nav><span onclick="showPage('feedPage')" title="Home">🏠</span><span onclick="showPage('notesPage')" title="Notes">📚</span>
-<span onclick="showPage('peoplePage')" title="Friends">👥</span><span onclick="openInbox()" title="Inbox">💬</span>
-<span onclick="showPage('notifPage')" title="Notifications">🔔</span><span onclick="openProfile()" title="Profile">👤</span></nav></header>
+<div id="chatroom" class="page">
+<button onclick="show('chats')">← Back</button><h3 id="chatTitle"></h3>
+<div id="msgs"></div><div id="typing"></div>
+<input id="msgInput" placeholder="Type message">
+<button onclick="sendMsg()">Send</button>
+</div>
 
-<main id="feedPage">
-<div class="grid"><div class="card" onclick="showPage('notesPage')">📚<br><b>My Courses</b></div>
-<div class="card" onclick="showPage('notesPage')">📝<br><b>Notes</b></div>
-<div class="card" onclick="shareApp()">🤝<br><b>Share</b></div></div><br>
-<input id="search" placeholder="Search posts, subjects, students..."><div class="chips" id="chips"></div>
-<div class="card"><textarea id="postText" placeholder="What's on your mind?"></textarea>
-<select id="subject"><option>School Life</option><option>TSS Updates</option><option>Jokes</option><option>Soccer</option>
-<option>Music</option><option>World Updates</option><option>Maths</option><option>Life Sciences</option>
-<option>English</option><option>Physical Sciences</option><option>General</option></select>
-<button class="blue" id="postBtn">Post</button><p id="postMsg"></p></div>
-<div class="stories"><div class="story">Create story +</div><div class="story">Ayanda K.</div><div class="story">Sipho M.</div><div class="story">Study Tips</div></div>
-<div id="feed"></div></main>
+<div id="study" class="page"><h2>Study</h2>
+<h3>My Notes</h3>
+<input id="noteTitle" placeholder="Subject e.g. Maths">
+<textarea id="noteText" placeholder="Write note"></textarea>
+<button onclick="saveNote()">Save Note</button><div id="notes"></div>
+<h3>My Timetable</h3>
+<input id="ttDay" placeholder="Day e.g. Monday">
+<input id="ttWhat" placeholder="8am Maths">
+<button onclick="saveTT()">Save Timetable</button><div id="tts"></div>
+</div>
 
-<main id="notesPage" class="hide"><div class="card"><h2>📚 Notes</h2>
-<div class="chips"><button class="chip on" onclick="drawNotes(10,this)">Grade 10</button>
-<button class="chip" onclick="drawNotes(11,this)">Grade 11</button>
-<button class="chip" onclick="drawNotes(12,this)">Grade 12</button></div>
-<div id="notesList"></div></div></main>
+<div id="profile" class="page"><h2>Profile</h2><p id="me"></p>
+<button onclick="logout()">Logout</button></div>
 
-<main id="peoplePage" class="hide"><div class="card"><h2>Friends 👥</h2>
-<h3>Friend requests</h3><div id="requestsList">None</div><hr>
-<h3>Students</h3><div id="peopleList">Loading...</div></div></main>
-
-<main id="notifPage" class="hide"><div class="card"><h2>Notifications 🔔</h2><div id="notifList"></div></div></main>
-
-<main id="profilePage" class="hide"><div class="card" style="text-align:center">
-<div class="avatar" id="profAvatar" style="width:100px;height:100px;margin:auto;font-size:40px">S</div>
-<h2 id="profName">Student</h2><p id="profBio" class="small"></p><p id="profInfo"></p>
-<button class="blue" onclick="openSettings()">Edit Profile</button></div></main>
-
-<main id="inboxPage" class="hide"><div class="card"><h2>Inbox 💬</h2>
-<div class="row"><button class="chip on" id="tabChats" onclick="inboxTab('chats')">Chats</button>
-<button class="chip" id="tabReq" onclick="inboxTab('requests')">Message requests</button></div>
-<div id="inboxList"></div></div></main>
-
-<main id="chatPage" class="hide"><div class="card">
-<div class="row"><button class="mini grey" onclick="openInbox()">←</button>
-<div class="avatar" id="chatAvatar">S</div><b id="chatName">Student</b></div>
-<div id="chatBox"></div>
-<div class="row"><input id="msgInput" placeholder="Type a message..." onkeydown="if(event.key=='Enter')sendMsg()">
-<button class="sendBtn" onclick="sendMsg()">➤</button></div></div></main>
-</section>
-
-<div id="settings" class="modal hide"><div class="card"><h2>Settings ⚙️</h2>
-<label>Full name</label><input id="sName"><label>Bio</label><input id="sBio">
-<label>School</label><input id="sSchool"><label>Grade</label><input id="sGrade">
-<label>Phone number</label><input id="sPhone"><label>Profile photo link</label><input id="sPhoto">
-<label>Theme</label><select id="sTheme" onchange="setTheme(this.value)">
-<option value="">Blue</option><option value="pink">Pink</option><option value="dark">Dark</option><option value="purple">Purple</option></select>
-<label>Language / Ulimi</label><select id="sLang" onchange="setLang(this.value)">
-<option value="en">English</option><option value="zu">isiZulu</option></select>
-<p class="small">Email: <span id="sEmail"></span> <span id="sVerified"></span></p>
-<button class="blue" id="saveSettings">Save details</button>
-<button class="gold" onclick="loadDemo()">🧪 Load Demo Posts & Texts</button>
-<button class="white" style="border:1px solid #ccc" onclick="clearDemo()">🗑️ Clear Demo</button>
-<button class="green" id="changePass">Send password reset email</button>
-<p><button class="mini grey" onclick="closeSettings()">Close</button>
-<button class="mini grey" onclick="logout()">Log out</button></p><p id="setMsg"></p></div></div>
-
-<script>
-let installPrompt;addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;installBtn.classList.remove("hide")});
-installBtn.onclick=async()=>{if(installPrompt)installPrompt.prompt()};
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-function setTheme(t){document.body.dataset.theme=t;localStorage.tssTheme=t}
-function setLang(l){localStorage.tssLang=l;search.placeholder=l=="zu"?"Sesha okuthunyelwe, izifundo...":"Search posts, subjects, students...";
-postText.placeholder=l=="zu"?"Ucabangani?":"What's on your mind?";msgInput.placeholder=l=="zu"?"Bhala umlayezo...":"Type a message..."}
-setTheme(localStorage.tssTheme||"");
-</script>
+<div id="tabs">
+<button onclick="show('chats')">💬 Chats</button>
+<button onclick="show('study')">📚 Study</button>
+<button onclick="show('profile')">👤 Profile</button>
+</div>
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,sendEmailVerification,updateProfile,signOut,onAuthStateChanged,reload}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import{getFirestore,collection,addDoc,doc,getDoc,setDoc,updateDoc,deleteDoc,deleteField,onSnapshot,query,where,orderBy,serverTimestamp,arrayUnion,arrayRemove}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,doc,setDoc,collection,addDoc,onSnapshot,query,orderBy,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
 const firebaseConfig={apiKey:"AIzaSyB-miFzkg237dcgLk1ZBntCI0SjfHJ9pDo",authDomain:"tss-study.firebaseapp.com",projectId:"tss-study",storageBucket:"tss-study.firebasestorage.app",messagingSenderId:"529233153989",appId:"1:529233153989:web:024e1746241ca4549585ac",measurementId:"G-VH0LT1KTLT"};
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
-let user=null,profile={},posts=[],users=[],requests=[],chats=[],filter="All",signupMode=false,chatWith=null,unsubChat=null,holdTimer=null,held=false,tab="chats";
-let demoOn=localStorage.tssDemo=="1",demoReact=JSON.parse(localStorage.tssDemoReact||"{}");
-const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const REACTIONS=[["👍","Like"],["❤️","Love"],["😍","Heart eyes"],["🥺","Begging eyes"],["😂","Laughing"],["😮","Wow"],["😢","Sad"],["😡","Angry"]];
-const friends=()=>profile.friends||[],best=()=>profile.bestFriends||[];
-const DEMO=[
-{id:"demo1",demo:1,authorName:"tss study",authorPhoto:"https://i.pravatar.cc/100?img=3",subject:"TSS Updates",text:"📢 DEMO: Welcome to TSS! Home = entertainment, Notes = study Grade 10-12.",base:250,baseEmoji:"❤️",comments:[{name:"Thabo",text:"This is our app! 🔥"}]},
-{id:"demo2",demo:1,authorName:"School Life",authorPhoto:"https://i.pravatar.cc/100?img=47",subject:"Jokes",text:"😂 DEMO JOKE: Teacher: Why is your homework blank? Student: I used invisible ink, sir.",base:189,baseEmoji:"😂",comments:[{name:"Sipho",text:"😂😂😂"}]},
-{id:"demo3",demo:1,authorName:"Soccer Zone",authorPhoto:"https://i.pravatar.cc/100?img=12",subject:"Soccer",text:"⚽ DEMO SOCCER: Predict score: Chiefs vs Pirates?",img:"https://picsum.photos/600/350?random=1",base:320,baseEmoji:"😍",comments:[{name:"Lunga",text:"2-1 Chiefs"}]},
-{id:"demo4",demo:1,authorName:"Music Corner",authorPhoto:"https://i.pravatar.cc/100?img=32",subject:"Music",text:"🎵 DEMO MUSIC: Which song are you playing before studying?",base:97,baseEmoji:"❤️",comments:[]},
-{id:"demo5",demo:1,authorName:"World Updates",authorPhoto:"https://i.pravatar.cc/100?img=15",subject:"World Updates",text:"🌍 DEMO UPDATE: Matric exams approaching. Grade 12, check Notes.",img:"https://picsum.photos/600/350?random=2",base:143,baseEmoji:"🥺",comments:[]},
-{id:"demo6",demo:1,authorName:"Ayanda K.",authorPhoto:"https://i.pravatar.cc/100?img=47",subject:"School Life",text:"DEMO: I finished Life Sciences revision. Who wants to study genetics with me?",base:76,baseEmoji:"😍",comments:[]}];
-const DEMO_PEOPLE=[["Ayanda K.","Grade 12","Durban High",47],["Sipho M.","Grade 11","KZN Secondary",12],
-["Nomsa D.","Grade 10","Ubuntu High",32],["Thabo N.","Grade 12","Phoenix Secondary",15]];
-
-$("signupBtn").onclick=async()=>{
- if(!signupMode){signupMode=true;$("name").classList.remove("hide");$("signupBtn").textContent="Sign up now";return}
- try{const c=await createUserWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
- await updateProfile(c.user,{displayName:$("name").value.trim()||"Student"});
- await setDoc(doc(db,"users",c.user.uid),{name:$("name").value.trim(),email:c.user.email,friends:[],bestFriends:[],createdAt:serverTimestamp()});
- await sendEmailVerification(c.user)}catch(e){$("authMsg").innerHTML="<span class=err>"+esc(e.code)+"</span>"}};
-$("loginBtn").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}catch(e){$("authMsg").innerHTML="<span class=err>"+esc(e.code)+"</span>"}};
-$("forgotBtn").onclick=async()=>{const em=$("email").value.trim();if(!em){$("authMsg").textContent="Type your email first.";return}
- try{await sendPasswordResetEmail(auth,em);$("authMsg").innerHTML="<span class=ok>Reset email sent.</span>"}catch(e){$("authMsg").textContent=e.code}};
-$("resendBtn").onclick=async()=>{try{await sendEmailVerification(user);$("verifyMsg").textContent="Sent again."}catch(e){$("verifyMsg").textContent=e.code}};
-$("verifiedBtn").onclick=async()=>{await reload(user);user.emailVerified?showApp():$("verifyMsg").textContent="Not verified yet."};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+let me=null,chatId=null,unsub=null,unsubTyping=null,otherUid=null,otherName="",typingTimer=null,firstLoad=true;
+const $=id=>document.getElementById(id);
+window.show=id=>{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active')};
+function askNotify(){ if("Notification" in window && Notification.permission==="default"){ Notification.requestPermission(); } }
+function notify(title,body){ if("Notification" in window && Notification.permission==="granted" && document.hidden){ try{ new Notification(title,{body:body}); }catch(e){} } }
+window.signup=async()=>{try{let r=await createUserWithEmailAndPassword(auth,$('email').value,$('pass').value);
+await setDoc(doc(db,'users',r.user.uid),{name:$('name').value||$('email').value,email:$('email').value});}
+catch(e){$('err').innerText=e.message}};
+window.login=async()=>{try{await signInWithEmailAndPassword(auth,$('email').value,$('pass').value)}catch(e){$('err').innerText=e.message}};
 window.logout=()=>signOut(auth);
-async function loadProfile(){const s=await getDoc(doc(db,"users",user.uid));profile=s.exists()?s.data():{};
- if(!s.exists()){profile={name:user.displayName||"Student",email:user.email,friends:[],bestFriends:[]};await setDoc(doc(db,"users",user.uid),profile)}}
-async function showApp(){$("auth").classList.add("hide");$("verify").classList.add("hide");$("app").classList.remove("hide");
- await loadProfile();listenPosts();listenUsers();listenRequests();listenChats();drawNotes(12);drawNotifs();setLang(localStorage.tssLang||"en")}
-onAuthStateChanged(auth,async u=>{user=u;
- if(!u){$("auth").classList.remove("hide");$("app").classList.add("hide");$("verify").classList.add("hide");return}
- await reload(u);
- if(!u.emailVerified){$("auth").classList.add("hide");$("app").classList.add("hide");$("verify").classList.remove("hide");$("verifyEmail").textContent=u.email;return}
- showApp()});
-
-window.showPage=id=>{["feedPage","notesPage","peoplePage","inboxPage","chatPage","notifPage","profilePage"].forEach(x=>$(x).classList.toggle("hide",x!=id))};
-window.shareApp=async()=>{await navigator.clipboard.writeText(location.href);alert("App link copied. Share it!")};
-const cats=["All","TSS Updates","Jokes","Soccer","Music","World Updates","School Life","Maths","Life Sciences","English","Physical Sciences"];
-$("chips").innerHTML=cats.map(s=>`<button class="chip ${s=="All"?"on":""}" onclick="setFilter('${s}',this)">${s}</button>`).join("");
-window.setFilter=(s,b)=>{filter=s;b.parentNode.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));b.classList.add("on");render()};
-$("search").oninput=render;
-$("postBtn").onclick=async()=>{if(!$("postText").value.trim())return;
- await addDoc(collection(db,"posts"),{text:$("postText").value.trim(),subject:$("subject").value,authorId:user.uid,
- authorName:profile.name||"Student",authorPhoto:profile.photo||"",reactions:{},comments:[],shares:0,createdAt:serverTimestamp()});
- $("postText").value="";$("postMsg").textContent="Posted ✅"};
-function listenPosts(){onSnapshot(query(collection(db,"posts"),orderBy("createdAt","desc")),s=>{posts=s.docs.map(d=>({id:d.id,...d.data()}));render()})}
-function render(){const q=$("search").value.toLowerCase(),all=[...(demoOn?DEMO:[]),...posts];
- $("feed").innerHTML=all.filter(p=>(filter=="All"||p.subject==filter)&&JSON.stringify(p).toLowerCase().includes(q)).map(p=>{
- const mine=p.demo?(demoReact[p.id]||""):(p.reactions||{})[user.uid]||"";
- const count=p.demo?p.base+(mine?1:0):Object.values(p.reactions||{}).length;
- const top=p.demo?p.baseEmoji:[...new Set(Object.values(p.reactions||{}))].slice(0,3).join("");
- const label=REACTIONS.find(x=>x[0]==mine)?.[1]||"Like";
- const comments=(p.comments||[]).map(c=>`<div class=comment><b>${esc(c.name)}</b><br>${esc(c.text)}</div>`).join("");
- return `<div class=card><div class=row><div class=avatar>${p.authorPhoto?`<img src="${esc(p.authorPhoto)}">`:esc((p.authorName||"S")[0])}</div>
- <div><b>${esc(p.authorName||"Student")}</b><div class=small>${esc(p.subject||"General")} • 🌍 Public</div></div></div>
- <p>${esc(p.text||"")}</p>${p.img?`<img class=postImg src="${p.img}">`:""}
- <div>${top||"👍"} ${count} • ${(p.comments||[]).length} comments • ${p.shares||0} shares</div>
- <div class=actions><div class=picker id="pick-${p.id}">${REACTIONS.map(x=>`<button onclick="react('${p.id}','${x[0]}',${p.demo?1:0})">${x[0]}</button>`).join("")}</div>
- <button class="${mine?"on":""}" onpointerdown="holdStart('${p.id}')" onpointerup="holdEnd()" onpointerleave="holdEnd()" onclick="tapLike('${p.id}','${mine}',${p.demo?1:0})">${mine||"👍"} ${label}</button>
- <button onclick="document.getElementById('c-${p.id}').focus()">💬 Comment</button>
- <button onclick="sharePost('${p.id}',${p.demo?1:0})">↗ Share</button></div>
- <div class=small>Hold Like to choose reaction</div>${comments}
- <div class=row><input id="c-${p.id}" placeholder="Write a comment..."><button class=sendBtn onclick="addComment('${p.id}',${p.demo?1:0})">➤</button></div></div>`}).join("")||"<div class=card>No posts. Load Demo in Settings ⚙️</div>"}
-window.holdStart=id=>{held=false;holdTimer=setTimeout(()=>{held=true;document.querySelectorAll(".picker").forEach(x=>x.classList.remove("show"));$("pick-"+id).classList.add("show")},450)};
-window.holdEnd=()=>clearTimeout(holdTimer);
-window.tapLike=async(id,mine,demo)=>{if(held){held=false;return}
- if(demo){mine?delete demoReact[id]:demoReact[id]="👍";localStorage.tssDemoReact=JSON.stringify(demoReact);render();return}
- await updateDoc(doc(db,"posts",id),{["reactions."+user.uid]:mine?deleteField():"👍"})};
-window.react=async(id,e,demo)=>{$("pick-"+id).classList.remove("show");
- if(demo){demoReact[id]=e;localStorage.tssDemoReact=JSON.stringify(demoReact);render();return}
- await updateDoc(doc(db,"posts",id),{["reactions."+user.uid]:e})};
-window.addComment=async(id,demo)=>{const i=$("c-"+id);if(!i.value.trim())return;
- if(demo){DEMO.find(p=>p.id==id).comments.push({name:profile.name||"Me",text:i.value.trim()});render();return}
- await updateDoc(doc(db,"posts",id),{comments:arrayUnion({uid:user.uid,name:profile.name||"Student",text:i.value.trim(),time:Date.now()})})};
-window.sharePost=async(id,demo)=>{await navigator.clipboard.writeText(location.href);alert("Link copied!");
- if(!demo){const p=posts.find(x=>x.id==id);await updateDoc(doc(db,"posts",id),{shares:(p.shares||0)+1})}};
-window.loadDemo=()=>{demoOn=true;localStorage.tssDemo="1";closeSettings();showPage("feedPage");render();renderPeople();drawNotifs();alert("Demo loaded! Home, Friends, Inbox, Notifications")};
-window.clearDemo=()=>{demoOn=false;localStorage.removeItem("tssDemo");render();renderPeople();alert("Demo cleared")};
-
-/* NOTES */
-const SUBJECTS=["Maths","Maths Literacy","English","isiZulu","Life Sciences","Physical Sciences","Accounting","Business Studies","Geography","History","Tourism","Life Orientation"];
-window.drawNotes=(g,b)=>{if(b){b.parentNode.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));b.classList.add("on")}
- $("notesList").innerHTML=SUBJECTS.map(s=>`<div class=subject onclick="openSubject('${s}',${g})"><span>📘 <b>${s}</b></span><span class=small>Grade ${g} ›</span></div>`).join("")};
-window.openSubject=(s,g)=>{filter=s;showPage("feedPage");render();alert("Grade "+g+" "+s+" notes: posts below. Past papers coming next.")};
-
-/* PEOPLE */
-function listenUsers(){onSnapshot(collection(db,"users"),s=>{users=s.docs.map(d=>({id:d.id,...d.data()}));
- const me=users.find(u=>u.id==user.uid);if(me)profile=me;renderPeople();renderInbox()})}
-function listenRequests(){onSnapshot(collection(db,"friendRequests"),s=>{requests=s.docs.map(d=>({id:d.id,...d.data()}));renderPeople();drawNotifs()})}
-function renderPeople(){
- const incoming=requests.filter(r=>r.to==user.uid&&r.status=="pending");
- $("requestsList").innerHTML=(incoming.map(r=>`<div class=userRow><div class=avatar>${esc((r.fromName||"S")[0])}</div>
- <div class=sp><b>${esc(r.fromName)}</b><div class=small>wants to be your friend</div></div>
- <button class=mini onclick="acceptFriend('${r.id}','${r.from}')">Accept</button>
- <button class="mini grey" onclick="declineFriend('${r.id}')">Decline</button></div>`).join("")
- +(demoOn?`<div class=userRow><div class=avatar><img src="https://i.pravatar.cc/100?img=47"></div>
- <div class=sp><b>Ayanda K. (Demo)</b><div class=small>Hi, can we study Life Sciences together?</div></div>
- <button class=mini onclick="alert('Demo accepted ✅')">Accept</button></div>`:""))||"No requests";
- $("peopleList").innerHTML=users.filter(u=>u.id!=user.uid).map(u=>{
-  const isF=friends().includes(u.id),isBest=best().includes(u.id);
-  const sent=requests.some(r=>r.from==user.uid&&r.to==u.id&&r.status=="pending");
-  const got=requests.some(r=>r.from==u.id&&r.to==user.uid&&r.status=="pending");
-  let btn=isF?`<button class="mini ${isBest?"gold2":"grey"}" onclick="toggleBest('${u.id}',${isBest})">${isBest?"⭐ Best":"☆ Best"}</button>`
-   :sent?`<button class="mini grey">Requested</button>`
-   :got?`<button class=mini onclick="acceptFriend('${u.id}_${user.uid}','${u.id}')">Accept</button>`
-   :`<button class=mini onclick="addFriend('${u.id}')">Add Friend</button>`;
-  return `<div class=userRow><div class=avatar>${u.photo?`<img src="${esc(u.photo)}">`:esc((u.name||"S")[0])}</div>
-  <div class=sp><b>${esc(u.name||"Student")}</b><div class=small>${esc(u.grade||"")} ${esc(u.school||"")}</div></div>
-  ${btn}<button class="mini grey" onclick="openChat('${u.id}')">💬</button></div>`}).join("")
- +(demoOn?DEMO_PEOPLE.map(p=>`<div class=userRow><div class=avatar><img src="https://i.pravatar.cc/100?img=${p[3]}"></div>
- <div class=sp><b>${p[0]} (Demo)</b><div class=small>${p[1]} • ${p[2]}</div></div>
- <button class=mini onclick="this.textContent='Requested'">Add Friend</button></div>`).join(""):"")
- ||"No other students yet."}
-window.addFriend=async id=>{await setDoc(doc(db,"friendRequests",user.uid+"_"+id),{from:user.uid,fromName:profile.name||"Student",to:id,status:"pending",createdAt:serverTimestamp()})};
-window.acceptFriend=async(reqId,other)=>{await updateDoc(doc(db,"friendRequests",reqId),{status:"accepted"});
- await updateDoc(doc(db,"users",user.uid),{friends:arrayUnion(other)});
- await updateDoc(doc(db,"users",other),{friends:arrayUnion(user.uid)})};
-window.declineFriend=async id=>{await deleteDoc(doc(db,"friendRequests",id))};
-window.toggleBest=async(id,isBest)=>{await updateDoc(doc(db,"users",user.uid),{bestFriends:isBest?arrayRemove(id):arrayUnion(id)})};
-
-/* NOTIFICATIONS + PROFILE */
-function drawNotifs(){const n=requests.filter(r=>r.to==user?.uid&&r.status=="pending").length;
- $("notifList").innerHTML=`
- <div class=userRow onclick="showPage('peoplePage')">👥<div><b>Friend requests</b><div class=small>${n} waiting</div></div></div>
- <div class=userRow onclick="openInbox()">💬<div><b>Messages</b><div class=small>Check chats and message requests</div></div></div>
- <div class=userRow onclick="showPage('notesPage')">📚<div><b>Study reminder</b><div class=small>Grade 10-12 notes are ready</div></div></div>
- ${demoOn?`<div class=userRow>❤️<div><b>Ayanda reacted to your post (Demo)</b><div class=small>Heart eyes 😍</div></div></div>`:""}`}
-window.openProfile=async()=>{await loadProfile();showPage("profilePage");
- $("profName").textContent=profile.name||"Student";$("profBio").textContent=profile.bio||"";
- $("profInfo").textContent=[profile.grade,profile.school].filter(Boolean).join(" • ");
- $("profAvatar").innerHTML=profile.photo?`<img src="${esc(profile.photo)}">`:esc((profile.name||"S")[0])};
-
-/* INBOX */
-window.openInbox=()=>{showPage("inboxPage");renderInbox()};
-window.inboxTab=t=>{tab=t;$("tabChats").classList.toggle("on",t=="chats");$("tabReq").classList.toggle("on",t=="requests");renderInbox()};
-function listenChats(){onSnapshot(query(collection(db,"chats"),where("participants","array-contains",user.uid)),
- s=>{chats=s.docs.map(d=>({id:d.id,...d.data()}));renderInbox()})}
-function renderInbox(){if(!user)return;
- const rows=chats.map(c=>{const otherId=(c.participants||[]).find(x=>x!=user.uid);
-  const u=users.find(x=>x.id==otherId)||{id:otherId,name:"Student"};
-  return{...c,otherId,u,isFriend:friends().includes(otherId)}}).filter(c=>tab=="chats"?c.isFriend:!c.isFriend);
- $("inboxList").innerHTML=rows.map(c=>`<div class=userRow onclick="openChat('${c.otherId}')">
- <div class=avatar>${esc((c.u.name||"S")[0])}</div><div class=sp><b>${esc(c.u.name||"Student")}</b>
- <div class=small>${esc(c.lastText||"")}</div></div></div>`).join("")
- +(demoOn&&tab=="requests"?`<div class=userRow><div class=avatar><img src="https://i.pravatar.cc/100?img=47"></div>
- <div class=sp><b>Ayanda K. (Demo)</b><div class=small>Hi, can we study Life Sciences together?</div></div>
- <button class=mini onclick="alert('Demo message accepted ✅')">Accept</button></div>`:"")
- ||(tab=="chats"?"No chats yet. Go to 👥 Friends.":"No message requests.")};
-window.openChat=id=>{const u=users.find(x=>x.id==id)||{id,name:"Student"};chatWith=u;
- showPage("chatPage");$("chatName").textContent=u.name||"Student";$("chatAvatar").textContent=(u.name||"S")[0];
- const chatId=[user.uid,id].sort().join("_");if(unsubChat)unsubChat();
- unsubChat=onSnapshot(query(collection(db,"chats",chatId,"messages"),orderBy("createdAt")),s=>{
-  $("chatBox").innerHTML=s.docs.map(d=>{const m=d.data();return `<div class="msg ${m.from==user.uid?"me":"them"}">${esc(m.text)}</div>`}).join("");
-  $("chatBox").scrollTop=$("chatBox").scrollHeight})};
-window.sendMsg=async()=>{const t=$("msgInput").value.trim();if(!t||!chatWith)return;$("msgInput").value="";
- const chatId=[user.uid,chatWith.id].sort().join("_");
- await setDoc(doc(db,"chats",chatId),{participants:[user.uid,chatWith.id],lastText:t,updatedAt:serverTimestamp()},{merge:true});
- await addDoc(collection(db,"chats",chatId,"messages"),{from:user.uid,to:chatWith.id,text:t,createdAt:serverTimestamp()})};
-
-/* SETTINGS */
-window.openSettings=async()=>{await loadProfile();$("settings").classList.remove("hide");
- $("sName").value=profile.name||"";$("sBio").value=profile.bio||"";$("sSchool").value=profile.school||"";
- $("sGrade").value=profile.grade||"";$("sPhone").value=profile.phone||"";$("sPhoto").value=profile.photo||"";
- $("sTheme").value=localStorage.tssTheme||"";$("sLang").value=localStorage.tssLang||"en";
- $("sEmail").textContent=user.email;$("sVerified").textContent=user.emailVerified?"✅ Verified":"❌"};
-window.closeSettings=()=>$("settings").classList.add("hide");
-$("saveSettings").onclick=async()=>{profile={...profile,name:$("sName").value.trim(),bio:$("sBio").value.trim(),
- school:$("sSchool").value.trim(),grade:$("sGrade").value.trim(),phone:$("sPhone").value.trim(),
- photo:$("sPhoto").value.trim(),email:user.email};
- await setDoc(doc(db,"users",user.uid),profile,{merge:true});await updateProfile(user,{displayName:profile.name});
- $("setMsg").textContent="Saved ✅"};
-$("changePass").onclick=async()=>{await sendPasswordResetEmail(auth,user.email);$("setMsg").textContent="Reset email sent."};
-/* MANAGE */
-const ADMIN="thobelanisakhile01@gmail.com";
-window.isAdmin=()=>user&&user.email==ADMIN;
-const canManage=p=>p&&(p.authorId==user.uid||isAdmin());
-window.postMenu=async(id)=>{const p=posts.find(x=>x.id==id);if(!p)return alert("Demo post");
- let c=prompt((canManage(p)?"1 Edit post\n2 Delete post\n":"")+"3 Report post\n\nType number:");if(!c)return;
- if(c=="1"&&canManage(p)){let t=prompt("Edit post:",p.text||"");if(t&&t.trim()){await updateDoc(doc(db,"posts",id),{text:t.trim(),edited:true});alert("Edited ✅")}}
- else if(c=="2"&&canManage(p)){if(!confirm("Delete this post?"))return;let d={...p};delete d.id;
-  await addDoc(collection(db,"trash"),{...d,origId:id,deletedBy:user.uid,deletedAt:serverTimestamp()});
-  await deleteDoc(doc(db,"posts",id));
-  if(confirm("Deleted 🗑 Undo?")){await setDoc(doc(db,"posts",id),d);alert("Restored ✅")}}
- else if(c=="3"){let r=prompt("Why report?");if(r&&r.trim()){await addDoc(collection(db,"reports"),{postId:id,postText:p.text||"",authorId:p.authorId||"",reportedBy:user.uid,reason:r.trim(),createdAt:serverTimestamp()});alert("Reported ✅")}}
- else alert("Not allowed")};
-window.delComment=async(id,ci)=>{const p=posts.find(x=>x.id==id);if(!p||!confirm("Delete comment?"))return;
- let cs=[...(p.comments||[])];cs.splice(ci,1);await updateDoc(doc(db,"posts",id),{comments:cs})};
-window.showTrash=()=>{let done=false;onSnapshot(collection(db,"trash"),async s=>{if(done)return;done=true;
- let items=s.docs.map(d=>({tid:d.id,...d.data()})).filter(x=>isAdmin()||x.authorId==user.uid);
- if(!items.length)return alert("Trash empty");
- let c=prompt("TRASH restore number:\n"+items.map((x,i)=>(i+1)+". "+(x.text||"").slice(0,40)).join("\n"));
- let x=items[Number(c)-1];if(!x)return;let d={...x};delete d.tid;delete d.origId;delete d.deletedBy;delete d.deletedAt;
- await setDoc(doc(db,"posts",x.origId),d);await deleteDoc(doc(db,"trash",x.tid));alert("Restored ✅")})};
-window.deleteAccount=async()=>{if(!confirm("DELETE account forever?"))return;let pw=prompt("Type password:");if(!pw)return;
- try{const m=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
- await m.reauthenticateWithCredential(user,m.EmailAuthProvider.credential(user.email,pw));
- await deleteDoc(doc(db,"users",user.uid));await m.deleteUser(user)}catch(e){alert(e.code)}};
-setInterval(()=>{if(!user)return;
- let q=$("search").value.toLowerCase(),all=[...(demoOn?DEMO:[]),...posts].filter(p=>(filter=="All"||p.subject==filter)&&JSON.stringify(p).toLowerCase().includes(q));
- document.querySelectorAll("#feed .card").forEach((card,i)=>{let p=all[i];if(!p||card.dataset.m==p.id)return;card.dataset.m=p.id;
-  let b=document.createElement("button");b.className="mini";b.textContent="⋯";b.style.cssText="float:right";
-  b.onclick=()=>postMenu(p.id);card.prepend(b);
-  card.querySelectorAll(".comment").forEach((el,ci)=>{let c=(p.comments||[])[ci];
-   if(c&&!p.demo&&(c.uid==user.uid||isAdmin())){let d=document.createElement("button");d.className="mini";d.textContent="🗑";
-   d.onclick=()=>delComment(p.id,ci);el.prepend(d)}})});
- let cp=$("changePass");if(cp&&!$("trashBtn")){let t=document.createElement("button");t.id="trashBtn";t.className="mini grey";
-  t.textContent="🗑 Trash / Restore";t.onclick=showTrash;cp.after(t);
-  let d=document.createElement("button");d.className="mini";d.style.cssText="background:#c0392b;color:#fff";
-  d.textContent="Delete my account";d.onclick=deleteAccount;t.after(d)}},800)/* CLICK MENU */
-window.postMenu=id=>{const p=posts.find(x=>x.id==id);if(!p)return alert("Demo post");
- document.getElementById("postSheet")?.remove();
- let d=document.createElement("div");d.id="postSheet";
- d.style.cssText="position:fixed;inset:0;background:#0008;z-index:9999;display:flex;align-items:flex-end";
- d.innerHTML=`<div style="background:#fff;width:100%;border-radius:20px 20px 0 0;padding:16px">
- ${canManage(p)?`<button class=blue id=pmEdit>✏️ Edit post</button>
- <button class=blue id=pmDel style="background:#c0392b">🗑 Delete post</button>`:""}
- <button class=blue id=pmRep style="background:#f39c12">🚩 Report post</button>
- <button class=blue id=pmCancel style="background:#888">Cancel</button></div>`;
- document.body.append(d);
- const close=()=>d.remove();d.onclick=e=>{if(e.target==d)close()};
- d.querySelector("#pmCancel").onclick=close;
- let e=d.querySelector("#pmEdit");if(e)e.onclick=async()=>{close();let t=prompt("Edit post:",p.text||"");
-  if(t&&t.trim()){await updateDoc(doc(db,"posts",id),{text:t.trim(),edited:true});alert("Edited ✅")}};
- let del=d.querySelector("#pmDel");if(del)del.onclick=async()=>{close();if(!confirm("Delete this post?"))return;
-  let data={...p};delete data.id;
-  await addDoc(collection(db,"trash"),{...data,origId:id,deletedBy:user.uid,deletedAt:serverTimestamp()});
-  await deleteDoc(doc(db,"posts",id));
-  if(confirm("Deleted 🗑 Undo?")){await setDoc(doc(db,"posts",id),data);alert("Restored ✅")}};
- d.querySelector("#pmRep").onclick=async()=>{close();let r=prompt("Why report?");
-  if(r&&r.trim()){await addDoc(collection(db,"reports"),{postId:id,postText:p.text||"",authorId:p.authorId||"",reportedBy:user.uid,reason:r.trim(),createdAt:serverTimestamp()});alert("Reported ✅")}}};;/* CLEAN MENU V3 */
-window.postMenu=id=>{const p=posts.find(x=>x.id==id);if(!p)return;
- const sheet=(title,items)=>{document.getElementById("sheet")?.remove();
-  let d=document.createElement("div");d.id="sheet";
-  d.style.cssText="position:fixed;inset:0;background:#0007;z-index:9999;display:flex;align-items:flex-end";
-  d.innerHTML=`<div style="background:#fff;width:100%;border-radius:18px 18px 0 0;padding:10px 0 18px">
-  ${title?`<div style="text-align:center;font-weight:700;padding:12px">${title}</div>`:""}
-  ${items.map((x,i)=>`<button data-i=${i} style="display:block;width:100%;padding:15px;background:#fff;border:0;border-top:1px solid #eee;font-size:16px;text-align:left">${x[0]}</button>`).join("")}</div>`;
-  document.body.append(d);d.onclick=e=>{if(e.target==d)d.remove()};
-  d.querySelectorAll("button").forEach(b=>b.onclick=()=>{d.remove();items[b.dataset.i][1]()})};
- const input=(title,val,btn,fn)=>{document.getElementById("sheet")?.remove();
-  let d=document.createElement("div");d.id="sheet";
-  d.style.cssText="position:fixed;inset:0;background:#0007;z-index:9999;display:flex;align-items:flex-end";
-  d.innerHTML=`<div style="background:#fff;width:100%;border-radius:18px 18px 0 0;padding:16px">
-  <div style="font-weight:700;margin-bottom:10px">${title}</div>
-  <textarea id=sheetTxt style="width:100%;min-height:80px">${val||""}</textarea>
-  <button class=blue id=sheetOk>${btn}</button>
-  <button class=blue id=sheetNo style="background:#eef2f7;color:#111">Cancel</button></div>`;
-  document.body.append(d);d.querySelector("#sheetNo").onclick=()=>d.remove();
-  d.querySelector("#sheetOk").onclick=()=>{let v=d.querySelector("#sheetTxt").value.trim();d.remove();if(v)fn(v)}};
- const toast=msg=>{let t=document.createElement("div");t.textContent=msg;
-  t.style.cssText="position:fixed;left:16px;right:16px;bottom:84px;background:#071a38;color:#fff;padding:14px;border-radius:12px;z-index:9999;text-align:center";
-  document.body.append(t);setTimeout(()=>t.remove(),3000)};
- let items=[];
- if(canManage(p)){items.push(["✏️  Edit post",()=>input("Edit post",p.text,"Save",async v=>{
-   await updateDoc(doc(db,"posts",id),{text:v,edited:true});toast("Edited ✅")})]);
-  items.push(["🗑  Delete post",()=>sheet("Delete this post?",[
-   ["Delete",async()=>{let data={...p};delete data.id;
-     await addDoc(collection(db,"trash"),{...data,origId:id,deletedBy:user.uid,deletedAt:serverTimestamp()});
-     await deleteDoc(doc(db,"posts",id));
-     sheet("Post deleted",[["Undo delete",async()=>{await setDoc(doc(db,"posts",id),data);toast("Restored ✅")}],["Done",()=>{}]])}],
-   ["Cancel",()=>{}]])])}
- items.push(["🚩  Report post",()=>input("Report post","","Send report",async v=>{
-   await addDoc(collection(db,"reports"),{postId:id,postText:p.text||"",authorId:p.authorId||"",reportedBy:user.uid,reason:v,createdAt:serverTimestamp()});toast("Reported ✅")})]);
- items.push(["Cancel",()=>{}]);sheet("",items)};</script></body></html>
+onAuthStateChanged(auth,u=>{me=u;
+if(!u){$('tabs').style.display='none';show('auth');return}
+$('tabs').style.display='flex';$('me').innerText=u.email;show('chats');askNotify();loadUsers();loadStudy();});
+function loadUsers(){onSnapshot(collection(db,'users'),s=>{$('users').innerHTML='';
+s.forEach(d=>{if(d.id===me.uid)return;let div=document.createElement('div');div.className='card';
+div.innerText='👤 '+d.data().name;div.onclick=()=>openChat(d.id,d.data().name);$('users').appendChild(div)});
+if(!$('users').innerHTML)$('users').innerHTML='<p>No other students yet. Tell a friend to sign up.</p>';})}
+function openChat(uid,name){otherUid=uid;otherName=name;chatId=[me.uid,uid].sort().join('_');$('chatTitle').innerText=name;$('typing').innerText='';show('chatroom');
+if(unsub)unsub(); if(unsubTyping)unsubTyping(); firstLoad=true;
+unsub=onSnapshot(query(collection(db,'chats',chatId,'messages'),orderBy('time')),s=>{
+$('msgs').innerHTML='';let last=null;
+s.forEach(d=>{let m=d.data(),div=document.createElement('div');
+div.className=m.from===me.uid?'msg':'msg2';div.innerText=m.text;$('msgs').appendChild(div); last=m});
+if(!firstLoad && last && last.from!==me.uid){ notify(otherName,last.text); }
+firstLoad=false;});
+unsubTyping=onSnapshot(doc(db,'chats',chatId,'typing',uid),snap=>{
+$('typing').innerText=(snap.exists() && snap.data().typing)? name+' is typing...':'';
+});}
+$('msgInput').addEventListener('input',async()=>{
+if(!chatId)return;
+await setDoc(doc(db,'chats',chatId,'typing',me.uid),{typing:true,time:serverTimestamp()});
+clearTimeout(typingTimer);
+typingTimer=setTimeout(async()=>{ await setDoc(doc(db,'chats',chatId,'typing',me.uid),{typing:false}); },2000);
+});
+window.sendMsg=async()=>{if(!$('msgInput').value)return;
+await addDoc(collection(db,'chats',chatId,'messages'),{text:$('msgInput').value,from:me.uid,time:serverTimestamp()});
+await setDoc(doc(db,'chats',chatId,'typing',me.uid),{typing:false});
+$('msgInput').value=''};
+window.saveNote=()=>addDoc(collection(db,'users',me.uid,'notes'),{title:$('noteTitle').value,text:$('noteText').value,time:serverTimestamp()});
+window.saveTT=()=>addDoc(collection(db,'users',me.uid,'timetable'),{day:$('ttDay').value,what:$('ttWhat').value,time:serverTimestamp()});
+function loadStudy(){
+onSnapshot(collection(db,'users',me.uid,'notes'),s=>{$('notes').innerHTML='';
+s.forEach(d=>$('notes').innerHTML+=`<div class="card"><b>${d.data().title}</b><br>${d.data().text}</div>`)});
+onSnapshot(collection(db,'users',me.uid,'timetable'),s=>{$('tts').innerHTML='';
+s.forEach(d=>$('tts').innerHTML+=`<div class="card"><b>${d.data().day}</b> - ${d.data().what}</div>`)});}
+</script></body></html>
